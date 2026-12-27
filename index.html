@@ -112,8 +112,8 @@
         found = (await fetch(file, { method: "HEAD", cache: "no-store" })).ok;
       } catch (e) {}
       $("viewerTitle").textContent = btn.textContent + (found ? "" : " — Coming soon");
-      $("pdfFrame").style.display = found ? "block" : "none";
-      $("pdfFrame").src = found ? "viewer.html?f=" + file : "about:blank";
+      $("pdfFrame").style.display = "block";
+      $("pdfFrame").src = "viewer.html?f=" + file;
       $("viewerBox").style.display = "block";
       $("viewerBox").scrollIntoView({ behavior: "smooth" });
     };
