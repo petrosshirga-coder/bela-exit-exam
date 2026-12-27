@@ -251,7 +251,7 @@
     .then(() => $("copyNum").textContent = "ተቀድቷል ✓");
   $("closePay").onclick = () => box.style.display = "none";
   $("donePay").onclick = function () {
-  const url = "https://script.google.com/macros/s/AKfycbzu3lXcowTbiWiK903TIi4ZZEMYmmZcgAcRqIQvpaQKV2YJs55V3dqhNiqghe7uHHs/exec";
+  const url = "https://script.google.com/macros/s/AKfycbwKUbzOEAEjUB8zmAnjy3kO6yz0uE1IgvRlgjO9PBa2PSi2Dij_K0fhsg7xO8jldW7L/exec";
   const studentName = ($("loginName")?.value || $("signupName")?.value || "Unknown").trim();
 
   fetch(url, {
@@ -260,12 +260,14 @@
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       name: studentName,
-      status: "ከፍያለሁ (500 ብር - Telebirr)"
+      status: "ከፍያለሁ (500 ብር - Telebirr)",
+      source: "petrosshirga-coder/my-website"
     })
   }).catch(() => {});
 
   box.style.display = "none";
 };
+
 
 
   const paint = () => items.forEach((el, i) => el.textContent = names[i] + (paid ? "" : " 🔒"));
