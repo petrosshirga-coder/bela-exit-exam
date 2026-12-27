@@ -252,7 +252,20 @@
   $("closePay").onclick = () => box.style.display = "none";
   $("donePay").onclick = function () {
   const url = "https://script.google.com/macros/s/AKfycbwKUbzOEAEjUB8zmAnjy3kO6yz0uE1IgvRlgjO9PBa2PSi2Dij_K0fhsg7xO8jldW7L/exec";
-  const studentName = ($("loginName")?.value || $("signupName")?.value || "Unknown").trim();
+
+  const studentName = (
+    $("signupName")?.value ||
+    $("loginName")?.value ||
+    localStorage.getItem("bela_user_name") ||
+    "Unknown"
+  ).trim();
+
+  const studentEmail = (
+    $("signupEmail")?.value ||
+    $("resetEmail")?.value ||
+    localStorage.getItem("bela_user_email") ||
+    "Not provided"
+  ).trim();
 
   fetch(url, {
     method: "POST",
@@ -260,6 +273,7 @@
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       name: studentName,
+      email: studentEmail,
       status: "ከፍያለሁ (500 ብር - Telebirr)",
       source: "petrosshirga-coder/my-website"
     })
@@ -267,6 +281,7 @@
 
   box.style.display = "none";
 };
+
 
 
 
