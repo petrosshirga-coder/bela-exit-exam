@@ -240,7 +240,7 @@
   box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:300px;margin:auto">' +
     '<img src="telebirr.png" alt="Telebirr" style="max-width:140px" onerror="this.remove()">' +
     '<h2>500 ብር</h2><p>Telebirr: <b>0994309780</b><br>Name: <b>Belachew</b></p>' +
-    '<button type="button" id="copyNum">ቁጥሩን ቅዳ</button>' +
+    '<button type="button" id="copyNum">copy telebirr</button>' +
     '<p>ከከፈሉ screenshot ወደ <a href="https://t.me/be2716" target="_blank">@be2716</a> ይላኩ።</p>' +
     '<button type="button" id="donePay">ከፍያለሁ</button>' +
     '<button type="button" id="closePay">Cancel</button></div>';
@@ -248,7 +248,7 @@
   const $ = id => document.getElementById(id);
 
   $("copyNum").onclick = () => navigator.clipboard.writeText("0994309780")
-    .then(() => $("copyNum").textContent = "copy telebirr ✓");
+    .then(() => $("copyNum").textContent = "copy successful ✓");
   $("closePay").onclick = () => box.style.display = "none";
   $("donePay").onclick = function () {
     const user = auth.currentUser;
