@@ -223,52 +223,35 @@
     if (user) $("welcomeUser").textContent = "ሰላም " + (user.displayName || user.email);
   });
 </script>
- <script type="module">
+<script type="module">
   import { getApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-  import { getFirestore, doc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
   const auth = getAuth(getApp());
   const db = getFirestore(getApp());
   const items = [...document.querySelectorAll("#materials .item")]
     .filter(el => !(el.getAttribute("href") || "").includes("blueprint"));
-  const keys = items.map(el => el.tagName === "A"
-    ? el.getAttribute("href").replace(".html", "")
-    : String(parseInt(el.textContent)));
   const names = items.map(el => el.textContent);
-  let open = new Set();
-
-  const paint = () => items.forEach((el, i) =>
-    el.textContent = names[i] + (open.has(keys[i]) ? "" : " 🔒"));
+  let paid = false;
+  const paint = () => items.forEach((el, i) => el.textContent = names[i] + (paid ? "" : " 🔒"));
   paint();
 
   onAuthStateChanged(auth, async function (user) {
-    open = new Set();
+    paid = false;
     paint();
     if (!user) return;
-    await Promise.all(keys.map(async k => {
-      try { if ((await getDoc(doc(db, "unlocks", user.uid, "courses", k))).exists()) open.add(k); } catch (e) {}
-    }));
+    try { paid = (await getDoc(doc(db, "paid", user.email))).exists(); } catch (e) {}
     paint();
   });
 
-  document.getElementById("materials").addEventListener("click", async function (e) {
-    const i = items.indexOf(e.target.closest(".item"));
-    if (i < 0 || open.has(keys[i])) return;
+  document.getElementById("materials").addEventListener("click", function (e) {
+    if (paid || !items.includes(e.target.closest(".item"))) return;
     e.preventDefault();
     e.stopPropagation();
-    const code = (prompt(names[i] + "\nEnter your code (ask @be2716)") || "").trim();
-    const user = auth.currentUser;
-    if (!user || !code || code.includes("/")) return;
-    try {
-      const batch = writeBatch(db)
-      batch.set(doc(db, "unlocks", user.uid, "courses", keys[i]), { code: code });
-      await batch.commit();
-      open.add(keys[i]);
-      paint();
-      alert("Unlocked! Tap it again.");
-    } catch (err) {
-      alert("Wrong or already used code.");
+    if (confirm("ሁሉንም ለመክፈት 500 ብር በTelebirr ይክፈሉ። screenshot ወደ @be2716 ይላኩ። ከከፈሉ OK ይንኩ።")) {
+      fetch("https://script.google.com/macros/s/AKfycbzu3lXcowTbiWiK903TIi4ZZEMYmmZcgAcRqIQvpaQKV2YJs55V3dqhNiqghe7uHHs/exec",
+        { method: "POST", mode: "no-cors", body: "ከፍያለሁ፦ " + auth.currentUser.email }).catch(function () {});
     }
   }, true);
 </script>
