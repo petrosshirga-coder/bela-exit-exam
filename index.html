@@ -248,7 +248,7 @@
   const $ = id => document.getElementById(id);
 
   $("copyNum").onclick = () => navigator.clipboard.writeText("0994309780")
-    .then(() => $("copyNum").textContent = "ተቀድቷል ✓");
+    .then(() => $("copyNum").textContent = "copy telebirr ✓");
   $("closePay").onclick = () => box.style.display = "none";
   $("donePay").onclick = function () {
     const user = auth.currentUser;
