@@ -232,7 +232,7 @@
   const auth = getAuth(getApp());
   const db = getFirestore(getApp());
   const items = [...document.querySelectorAll("#materials .item")]
-        .filter(el => !(el.getAttribute("href") || "").includes("blueprint") && !el.textContent.startsWith("1. "));
+        .filter(el => !(el.getAttribute("href") || "").includes("blueprint") && !el.textContent.startsWith("1. ") && el.getAttribute("href") !== "model3.html");
   const names = items.map(el => el.textContent);
   let paid = false;
 
