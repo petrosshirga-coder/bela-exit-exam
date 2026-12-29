@@ -268,17 +268,14 @@
     '<p>CBE <b>1000803642088</b> <button type="button" id="copyCbe">copy</button></p>' +
     '<p>ከከፈሉ screenshot ወደ <a href="https://t.me/be2716" target="_blank">@be2716</a> ይላኩ።</p>' +
     '<button type="button" id="donePay">ከፍያለሁ</button>' +
-    '<button type="button" id="closePay">Cancel</button></div>';
-    '<button type="button" id="copyCbe">copy CBE</button>' +
-    '<p>ከከፈሉ screenshot ወደ <a href="https://t.me/be2716" target="_blank">@be2716</a> ይላኩ።</p>' +
-    '<button type="button" id="donePay">ከፍያለሁ</button>' +
-    '<button type="button" id="closePay">Cancel</button></div>';
+    '<button type="button" id="closePay">Cancel</button></div>
 
   document.body.appendChild(box);
   const $ = id => document.getElementById(id);
 
   $("copyNum").onclick = () => navigator.clipboard.writeText("0994309780")
     .then(() => $("copyNum").textContent = "copy successful ✓");
+   $("copyCbe").onclick = () => navigator.clipboard.writeText("1000803642088").then(() => ($("copyCbe").textContent = "copy success"));
   $("closePay").onclick = () => box.style.display = "none";
   $("donePay").onclick = function () {
     const user = auth.currentUser;
