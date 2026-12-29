@@ -90,7 +90,7 @@
     <iframe id="pdfFrame"></iframe>
   </div>
 
-  <a class="item" href="blueprint.pdf" target="_blank">📋 Exit Exam Blueprint</a>
+  <a class="item" href="blueprint.pdf" onclick="document.getElementById('viewerTitle').textContent='Exit Exam Blueprint'; document.getElementById('pdfFrame').style.display='block'; document.getElementById('pdfFrame').src='viewer.html?f=blueprint.pdf'; document.getElementById('viewerBox').style.display='block'; return false;">📋 Exit Exam Blueprint</a>
 
   <div id="list"></div>
 
