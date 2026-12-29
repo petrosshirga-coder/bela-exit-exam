@@ -260,12 +260,18 @@
 
   const box = document.createElement("div");
   box.style.cssText = "display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);padding:60px 15px;";
-  box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:300px;margin:auto">' +
+    box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:320px;margin:auto">' +
     '<img src="telebirr.png" alt="Telebirr" style="max-width:140px" onerror="this.remove()">' +
     '<h2>300 ብር</h2>' +
     '<p>Name: <b>Belachew</b></p>' +
-    '<p>Telebirr <b>0994309780</b> <button type="button" id="copyNum">copy</button></p>' +
-    '<p>CBE <b>1000803642088</b> <button type="button" id="copyCbe">copy</button></p>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;">' +
+      '<span>Telebirr <b>0994309780</b></span>' +
+      '<button type="button" id="copyNum" style="width:auto;margin:0;padding:5px 10px;font-size:12px;">copy</button>' +
+    '</div>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;">' +
+      '<span>CBE <b>1000803642088</b></span>' +
+      '<button type="button" id="copyCbe" style="width:auto;margin:0;padding:5px 10px;font-size:12px;">copy</button>' +
+    '</div>' +
     '<p>ከከፈሉ screenshot ወደ <a href="https://t.me/be2716" target="_blank">@be2716</a> ይላኩ።</p>' +
     '<button type="button" id="donePay">ከፍያለሁ</button>' +
     '<button type="button" id="closePay">Cancel</button></div>';
