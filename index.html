@@ -20,22 +20,19 @@
   #message.ok { color:#1b5e20; }
   .about, #viewerBox { background:white; border-radius:12px; padding:12px; margin:15px auto 0; max-width:320px; box-shadow:0 2px 6px rgba(0,0,0,.06); }
   .photo { width:110px; height:110px; border-radius:50%; object-fit:cover; }
-  .banner { background:linear-gradient(135deg,#1b5e20,#0d47a1); color:#ffd54f; border-radius:12px; padding:14px; max-width:320px; margin:10px auto; font-size:18px; font-weight:bold; }
   .item { display:block; width:100%; max-width:320px; margin:8px auto; padding:11px; background:white; color:#1b5e20; font-weight:bold; font-size:14px; text-align:left; text-decoration:none; border:none; border-left:5px solid #f9a825; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
   .top-bar { max-width:320px; margin:0 auto 10px; display:flex; justify-content:space-between; align-items:center; }
   .top-bar button, #viewerBox button { width:auto; margin:0; }
-  #viewerBox { display:none; }
-  #viewerTitle { display:block; color:#1b5e20; margin-bottom:6px; }
-  #pdfFrame { width:100%; height:420px; border:0; margin-top:6px; }
-       #viewerBox { position:fixed; top:0; left:0; right:0; bottom:0; max-width:none; margin:0; padding:4px; border-radius:0; z-index:20; }
-    #viewerTitle { font-size:13px; margin:2px 0; }
-    #viewerBox button { font-size:12px; padding:4px 14px; }
-    #pdfFrame { width:100%; height:calc(100% - 60px); margin-top:4px; }
-   .banner {
+  #viewerBox { display:none; position:fixed; top:0; left:0; right:0; bottom:0; max-width:none; margin:0; padding:4px; border-radius:0; z-index:20; }
+  #viewerTitle { display:block; color:#1b5e20; margin-bottom:6px; font-size:13px; margin:2px 0; }
+  #viewerBox button { font-size:12px; padding:4px 14px; }
+  #pdfFrame { width:100%; height:calc(100% - 60px); border:0; margin-top:4px; }
+  .banner {
     position:relative; z-index:0; overflow:hidden; padding:22px 14px;
-    border-radius:8px; font-size:22px; letter-spacing:1px;
+    max-width:320px; margin:10px auto;
+    border-radius:8px; font-size:22px; letter-spacing:1px; color:#ffd54f; font-weight:bold;
     text-shadow:0 0 10px rgba(255,213,79,.8);
-    box-shadow:0 0 18px rgba(255,213,79,.6);white-space:nowrap;
+    box-shadow:0 0 18px rgba(255,213,79,.6); white-space:nowrap;
   }
   .banner::before {
     content:""; position:absolute; z-index:-2; width:200%; height:600%; left:-50%; top:-250%;
@@ -47,11 +44,10 @@
     background:linear-gradient(135deg,#1b5e20,#0d47a1);
   }
   @keyframes spin { to { transform:rotate(360deg); } }
-     .banner-track{display:inline-flex;width:max-content;animation:newsTicker 14s linear infinite;}
-  .banner-track:hover{animation-play-state:paused;}
-  .banner-item{padding-right:48px;}
-  @keyframes newsTicker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-
+  .banner-track { display:inline-flex; width:max-content; animation:newsTicker 14s linear infinite; }
+  .banner-track:hover { animation-play-state:paused; }
+  .banner-item { padding-right:48px; }
+  @keyframes newsTicker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
 </style>
 </head>
 <body>
@@ -87,8 +83,12 @@
     <span id="welcomeUser" style="font-weight:bold; color:#1b5e20;"></span>
     <button type="button" class="secondary-btn" onclick="logout()">Log out</button>
   </div>
-  <div class="banner"><div class="banner-track"><span class="banner-item">Accounting and Finance Exit Exam Material • Bela Exit Exam</span><span class="banner-item">Accounting and Finance Exit Exam Material • Bela Exit Exam</span></div></div>
-
+  <div class="banner">
+    <div class="banner-track">
+      <span class="banner-item">Accounting and Finance Exit Exam Material • Bela Exit Exam</span>
+      <span class="banner-item">Accounting and Finance Exit Exam Material • Bela Exit Exam</span>
+    </div>
+  </div>
 
   <div id="viewerBox">
     <strong id="viewerTitle"></strong>
@@ -102,7 +102,7 @@
 
   <a class="item" href="model1.html" target="_blank">Dilla University 2026 First Model Exam</a>
   <a class="item" href="model4.html">Model Exit Exam 1</a>
- <a class="item" href="model3.html" target="_blank">Model Exit Exam 2</a>
+  <a class="item" href="model3.html" target="_blank">Model Exit Exam 2</a>
   <a class="item" href="exit-exam.html" target="_blank">Exit Exam 2015-2018</a>
 </div>
 
@@ -144,7 +144,7 @@
   });
 
   function closeViewer() {
-      $("pdfFrame").src = "about:blank";
+    $("pdfFrame").src = "about:blank";
     $("viewerBox").style.display = "none";
   }
 
@@ -182,7 +182,6 @@
     messagingSenderId: "39649341103",
     appId: "1:39649341103:web:ea72547fef40bb98ecae5a"
   });
-  // login በማህደረ ትውስታ ብቻ ይቀመጣል፤ refresh ሲደረግ ይጠፋል
   const auth = initializeAuth(app, { persistence: inMemoryPersistence });
   const db = getFirestore(app);
 
@@ -203,7 +202,7 @@
       const cred = await createUserWithEmailAndPassword(auth, email, $("signupPass").value);
       await updateProfile(cred.user, { displayName: name });
       await setDoc(ref, { email: email, name: name, uid: cred.user.uid });
-     fetch("https://script.google.com/macros/s/AKfycbzu3lXcowTbiWiK903TIi4ZZEMYmmZcgAcRqIQvpaQKV2YJs55V3dqhNiqghe7uHHs/exec", { method: "POST", mode: "no-cors", body: name }).catch(function () {});
+      fetch("https://script.google.com/macros/s/AKfycbzu3lXcowTbiWiK903TIi4ZZEMYmmZcgAcRqIQvpaQKV2YJs55V3dqhNiqghe7uHHs/exec", { method: "POST", mode: "no-cors", body: name }).catch(function () {});
       $("welcomeUser").textContent = "ሰላም " + name;
       clearForms();
     } catch (err) {
@@ -246,6 +245,7 @@
     if (user) $("welcomeUser").textContent = "ሰላም " + (user.displayName || user.email);
   });
 </script>
+
 <script type="module">
   import { getApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
@@ -254,13 +254,13 @@
   const auth = getAuth(getApp());
   const db = getFirestore(getApp());
   const items = [...document.querySelectorAll("#materials .item")]
-        .filter(el => !(el.getAttribute("href") || "").includes("blueprint") && !el.textContent.startsWith("1. ") && el.getAttribute("href") !== "model3.html");
+    .filter(el => !(el.getAttribute("href") || "").includes("blueprint") && !el.textContent.startsWith("1. ") && el.getAttribute("href") !== "model3.html");
   const names = items.map(el => el.textContent);
   let paid = false;
 
   const box = document.createElement("div");
   box.style.cssText = "display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);padding:60px 15px;";
-      box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:300px;margin:auto">' +
+  box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:300px;margin:auto">' +
     '<img src="telebirr.png" alt="Telebirr" style="max-width:140px" onerror="this.remove()">' +
     '<h2>300 ብር</h2>' +
     '<p>Name: <b>Belachew</b></p>' +
@@ -268,14 +268,15 @@
     '<p>CBE <b>1000803642088</b> <button type="button" id="copyCbe">copy</button></p>' +
     '<p>ከከፈሉ screenshot ወደ <a href="https://t.me/be2716" target="_blank">@be2716</a> ይላኩ።</p>' +
     '<button type="button" id="donePay">ከፍያለሁ</button>' +
-    '<button type="button" id="closePay">Cancel</button></div>
+    '<button type="button" id="closePay">Cancel</button></div>';
 
   document.body.appendChild(box);
   const $ = id => document.getElementById(id);
 
   $("copyNum").onclick = () => navigator.clipboard.writeText("0994309780")
     .then(() => $("copyNum").textContent = "copy successful ✓");
-   $("copyCbe").onclick = () => navigator.clipboard.writeText("1000803642088").then(() => ($("copyCbe").textContent = "copy success"));
+  $("copyCbe").onclick = () => navigator.clipboard.writeText("1000803642088")
+    .then(() => $("copyCbe").textContent = "copy success");
   $("closePay").onclick = () => box.style.display = "none";
   $("donePay").onclick = function () {
     const user = auth.currentUser;
@@ -288,8 +289,6 @@
     box.style.display = "none";
     alert("ተልኳል። screenshot ወደ @be2716 ይላኩ።");
   };
-
-
 
   const paint = () => items.forEach((el, i) => el.textContent = names[i] + (paid ? "" : " 🔒"));
   paint();
