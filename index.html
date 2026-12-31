@@ -54,17 +54,24 @@
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
 </head>
 <body>
- <div id="splash"><div class="logo">YOU PASSED <small>THE EXIT EXAM</small></div></div>
+<div id="splash"><div class="logo">BELA<small>EXIT EXAM</small></div><div class="load"></div></div>
 <style>
-  #splash { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,#1b5e20,#0d47a1); animation:hide .7s ease 2.3s forwards; }
-  #splash .logo { color:#ffd54f; font-size:56px; font-weight:bold; text-align:center;
-    text-shadow:0 0 20px rgba(255,213,79,.8); animation:enter 1.6s ease both; }
+  #splash { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(135deg,#1b5e20,#0d47a1); transition:opacity .6s, visibility .6s; }
+  #splash .logo { color:#ffd54f; font-size:56px; font-weight:bold; text-align:center; animation:enter 1.4s ease both; }
   #splash small { display:block; color:#fff; font-size:20px; letter-spacing:6px; }
-  @keyframes enter { from { opacity:0; transform:perspective(600px) rotateY(180deg) scale(.2); }
-    to { opacity:1; transform:perspective(600px) rotateY(0) scale(1); } }
-  @keyframes hide { to { opacity:0; transform:scale(1.4); visibility:hidden; } }
+  #splash .load { width:45px; height:45px; margin-top:30px; border:5px solid rgba(255,255,255,.3); border-top-color:#ffd54f; border-radius:50%; animation:turn 1s linear infinite; }
+  @keyframes enter { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:scale(1); } }
+  @keyframes turn { to { transform:rotate(360deg); } }
 </style>
+<script>
+  addEventListener("load", function () {
+    setTimeout(function () {
+      var s = document.getElementById("splash");
+      s.style.opacity = 0;
+      s.style.visibility = "hidden";
+    }, 1500);
+  });
+</script>
 <h1>Bela Exit Exam</h1>
 
 <div id="authBox">
