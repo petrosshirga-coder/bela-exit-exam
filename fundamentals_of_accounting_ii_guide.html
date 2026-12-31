@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentals of Accounting II — Complete Interactive Study Guide</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    [data-theme="light"] header {
+      background: rgba(248, 250, 252, 0.94);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #fff;
+    }
+
+    /* Navigation Tabs */
+    .tabs-wrap {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+      padding-bottom: 6px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    [data-theme="light"] .tab-btn.active {
+      color: #fff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1080px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .chapter-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .chapter-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card h4 {
+      font-size: 0.95rem;
+      margin: 12px 0 6px;
+      color: var(--text);
+    }
+
+    .card ul, .card ol {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .card li {
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-warn {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warning);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .badge-success {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .formula {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent-2);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+
+    .note {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .je-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      margin: 8px 0;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Interactive Calculators */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .result-box {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .opt-btn.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .quiz-exp {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: 0.87rem;
+      display: none;
+    }
+
+    .quiz-exp.show {
+      display: block;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .search-input { width: 100%; }
+      .header-controls { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">ACCT II</div>
+      <h1>Fundamentals of Accounting II — Complete Guide</h1>
+    </div>
+    <div class="header-controls">
+      <input type="search" id="searchBox" class="search-input" placeholder="Search concepts (FIFO, Pension...)" />
+      <button class="btn" id="themeToggle" type="button">Light Mode</button>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="ch1">Ch 1: Inventories</button>
+    <button class="tab-btn" data-tab="ch2">Ch 2: Plant, Natural & Intangibles</button>
+    <button class="tab-btn" data-tab="ch3">Ch 3: Ethiopian Payroll</button>
+    <button class="tab-btn" data-tab="ch4">Ch 4: Corporations</button>
+    <button class="tab-btn" data-tab="ch5">Ch 5: Partnerships</button>
+    <button class="tab-btn" data-tab="quiz">Interactive Quiz</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ==================== CHAPTER 1: INVENTORIES ==================== -->
+  <section id="ch1" class="chapter-panel active">
+    <div class="hero">
+      <h2>Chapter 1: Inventories</h2>
+      <p>Classification, physical counts, ownership (FOB terms & consignment), costing methods (Specific ID, FIFO, Average-Cost), Perpetual vs. Periodic, LCNRV, Inventory Errors, and Estimation Methods.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>1.1 Classification of Inventories <span class="badge">SOFP: Current Assets</span></h3>
+        <ul>
+          <li><strong>Merchandising Company (1 class):</strong> Merchandise Inventory.</li>
+          <li><strong>Manufacturing Company (3 classes):</strong>
+            <ul>
+              <li><em>Raw Materials</em> (basic goods to be used in production)</li>
+              <li><em>Work in Process</em> (partially completed goods)</li>
+              <li><em>Finished Goods</em> (completed goods ready for sale)</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <h3>1.2 Determining Quantities & Ownership</h3>
+        <ul>
+          <li><strong>Perpetual System:</strong> Physical count checks accuracy of records & determines shrinkage (waste, theft, shoplifting).</li>
+          <li><strong>Periodic System:</strong> Physical count determines ending inventory on hand & Cost of Goods Sold (COGS).</li>
+          <li><strong>FOB Shipping Point:</strong> Buyer pays freight. Legal title passes to buyer when public carrier accepts goods.</li>
+          <li><strong>FOB Destination:</strong> Seller pays freight. Legal title remains with seller until goods reach buyer.</li>
+          <li><strong>Consigned Goods:</strong> Held for sale for a fee without taking ownership (excluded from consignee's inventory).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card searchable">
+      <h3>1.3 Inventory Costing Methods (Periodic vs. Perpetual)</h3>
+      <div class="formula">COGS = Beginning Inventory + Purchases − Ending Inventory</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Cost Flow Rule</th>
+              <th>Lin Electronics Example (Periodic, 55 sold, 45 left)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Specific Identification</strong></td>
+              <td>Actual physical cost of each specific item sold/left. Rare; risk of net income manipulation.</td>
+              <td>Crivitz TV: Sold £700 + £800 = <strong>£1,500 COGS</strong>; Ending = <strong>£750</strong></td>
+            </tr>
+            <tr>
+              <td><strong>FIFO (First-In, First-Out)</strong></td>
+              <td>Earliest costs go to COGS; latest costs stay in Ending Inventory (<em>LISH</em>).</td>
+              <td>Ending: (40×130)+(5×120) = <strong>HK$5,800</strong>; COGS = 12,000 − 5,800 = <strong>HK$6,200</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Average-Cost</strong></td>
+              <td>Weighted-average unit cost = Cost of Goods Available ÷ Total Units Available.</td>
+              <td>12,000 ÷ 100 = HK$120/unit. Ending: 45×120 = <strong>HK$5,400</strong>; COGS = <strong>HK$6,600</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <strong>Inflation (Rising Prices) Effects:</strong> FIFO gives <strong>higher Ending Inventory, lower COGS, higher Gross Profit, higher Net Income, and higher Income Taxes</strong> than Average-Cost. Average-Cost results in lower taxes. Note: IFRS allows FIFO & Average-Cost (LIFO is not permitted under IFRS).
+      </div>
+      <h4>Perpetual System Key Difference</h4>
+      <ul>
+        <li><strong>Perpetual FIFO:</strong> Gives the <em>exact same</em> Ending Inventory (HK$5,800) and COGS (HK$6,200) as Periodic FIFO.</li>
+        <li><strong>Perpetual Moving-Average:</strong> Recomputes average unit cost after <em>every purchase</em> (Lin Electronics example: Ending = HK$5,767, COGS = HK$6,233).</li>
+      </ul>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>1.3.4 Lower-of-Cost-or-NRV (LCNRV)</h3>
+        <p>When inventory value falls below cost, companies write it down to <strong>Net Realizable Value (NRV)</strong>.</p>
+        <div class="formula">Report each item at MIN(Cost, NRV)</div>
+        <p><em>Tracy Co. Example:</em> Gas (min 84k, 79k = 79k) + Wood (min 250k, 280k = 250k) + Pellet (min 112k, 101k = 101k) = <strong>NT$430,000</strong>.</p>
+      </div>
+
+      <div class="card searchable">
+        <h3>1.4 Inventory Errors (Income Statement & SOFP)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error Type</th><th>COGS</th><th>Net Income</th><th>Assets / Equity</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Understate Beg. Inv.</td><td>Understated</td><td>Overstated</td><td>—</td></tr>
+              <tr><td>Overstate Beg. Inv.</td><td>Overstated</td><td>Understated</td><td>—</td></tr>
+              <tr><td>Understate End. Inv.</td><td>Overstated</td><td>Understated</td><td>Understated</td></tr>
+              <tr><td>Overstate End. Inv.</td><td>Understated</td><td>Overstated</td><td>Overstated</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><em>Note:</em> Ending inventory errors reverse in the next year, so 2-year combined net income is correct.</p>
+      </div>
+    </div>
+
+    <div class="card searchable">
+      <h3>1.5 Estimating Inventories</h3>
+      <div class="grid">
+        <div>
+          <h4>Gross Profit Method</h4>
+          <div class="formula">1. Est. COGS = Net Sales − (Net Sales × GP Rate%)
+2. Est. End. Inv. = Goods Available − Est. COGS</div>
+        </div>
+        <div>
+          <h4>Retail Inventory Method</h4>
+          <div class="formula">1. End. Inv. (Retail) = Goods Avail. (Retail) − Net Sales
+2. Cost-to-Retail % = Goods Avail. (Cost) ÷ Goods Avail. (Retail)
+3. Est. End. Inv. (Cost) = End. Inv. (Retail) × Cost-to-Retail %</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2: PLANT ASSETS ==================== -->
+  <section id="ch2" class="chapter-panel">
+    <div class="hero">
+      <h2>Chapter 2: Plant Assets, Natural Resources & Intangible Assets</h2>
+      <p>Initial historical cost, depreciation methods (Straight-line, Units-of-activity, DDB), partial-year, component depreciation, revisions, revaluation, disposals, depletion, and intangibles.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>2.1–2.2 Initial Cost of Plant Assets</h3>
+        <p>Historical cost includes all expenditures necessary to acquire the asset and make it ready for intended use:</p>
+        <ul>
+          <li><strong>Land (NOT depreciated):</strong> Cash price, closing costs, broker's commission, accrued property taxes, clearing/leveling/demolishing old structures (net of salvage).</li>
+          <li><strong>Land Improvements (Depreciated):</strong> Driveways, parking lots, fences, landscaping, lighting.</li>
+          <li><strong>Buildings:</strong> Purchase price, closing costs, remodeling, OR construction contract + architect fees, permits, excavation.</li>
+          <li><strong>Equipment:</strong> Cash price, sales tax, freight, insurance in transit, assembly, installation, testing. <em>(Annual licenses & ongoing insurance are expensed/prepaid, NOT capitalized.)</em></li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <h3>2.5 Expenditures During Useful Life</h3>
+        <ul>
+          <li><strong>Ordinary Repairs (Revenue Expenditure):</strong> Maintain operating efficiency & life → Debit <em>Maintenance and Repairs Expense</em>.</li>
+          <li><strong>Additions & Improvements (Capital Expenditure):</strong> Increase efficiency, capacity, or useful life → Debit the <em>Plant Asset</em> account.</li>
+        </ul>
+        <h3 style="margin-top:14px;">2.4 Revaluation (IFRS)</h3>
+        <ul>
+          <li><strong>Upward Revaluation:</strong> Credit <em>Revaluation Surplus</em> (Other Comprehensive Income / Equity).</li>
+          <li><strong>Downward Revaluation:</strong> Debit <em>Impairment Loss</em> (reduces Net Income).</li>
+          <li><strong>Component Depreciation (IFRS):</strong> Depreciate significant parts with different useful lives separately.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card searchable">
+      <h3>2.3 Depreciation Methods & Interactive Calculator <span class="badge">Cost Allocation</span></h3>
+      <div class="calc-grid">
+        <div class="field">
+          <label>Asset Cost</label>
+          <input type="number" id="depCost" value="13000" />
+        </div>
+        <div class="field">
+          <label>Salvage / Residual Value</label>
+          <input type="number" id="depSalvage" value="1000" />
+        </div>
+        <div class="field">
+          <label>Useful Life (Years)</label>
+          <input type="number" id="depLife" value="5" min="1" />
+        </div>
+        <div class="field">
+          <label>Method</label>
+          <select id="depMethod">
+            <option value="sl">Straight-Line</option>
+            <option value="ddb">Double-Declining-Balance (DDB)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="calcDepreciation()">Generate Schedule</button>
+      <div id="depResult" style="margin-top:12px;"></div>
+
+      <div class="formula" style="margin-top:14px;">Units-of-Activity: (Cost − Salvage) ÷ Total Estimated Units × Units Used in Year
+Revising Depreciation (Prospective only): (Current Book Value − New Salvage) ÷ Remaining Useful Life</div>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>2.6–2.7 Disposals & Exchanges</h3>
+        <ol>
+          <li>Always record depreciation up to the date of disposal.</li>
+          <li>Eliminate old asset cost (Credit) and Accumulated Depreciation (Debit).</li>
+          <li><strong>Retirement:</strong> No cash received. If BV > 0 → <em>Loss on Disposal</em>.</li>
+          <li><strong>Sale:</strong> Proceeds > BV → <em>Gain</em>; Proceeds < BV → <em>Loss</em>.</li>
+          <li><strong>Exchange (Commercial Substance):</strong> New Asset Cost = FMV of old asset + Cash paid (or − Cash received). Both gains and losses are recognized immediately.</li>
+        </ol>
+      </div>
+
+      <div class="card searchable">
+        <h3>2.8 Natural Resources & 2.9 Intangibles</h3>
+        <ul>
+          <li><strong>Depletion (Units-of-activity):</strong> (Total Cost − Salvage) ÷ Total Est. Units × Units Extracted.</li>
+          <li><strong>Intangible Assets (No physical substance):</strong>
+            <ul>
+              <li><em>Limited-Life (Amortized):</em> Patents, Copyrights (life + ~70 yrs), Limited Franchises/Licenses.</li>
+              <li><em>Indefinite-Life (NOT amortized):</em> Trademarks/Trade Names, Indefinite Franchises, <strong>Goodwill</strong> (only recorded when an entire business is purchased; excess of cost over FMV of net assets).</li>
+              <li><em>R&D Costs:</em> Research costs are always <strong>expensed when incurred</strong>. Under IFRS, development costs after technological feasibility are capitalized.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: ETHIOPIAN PAYROLL ==================== -->
+  <section id="ch3" class="chapter-panel">
+    <div class="hero">
+      <h2>Chapter 3: Accounting for Payroll System (Ethiopian Context)</h2>
+      <p>Earnings, Overtime rates (Proclamation 64/1975), Tax-exempt allowances (Proclamation 286/2002), Schedule "A" Income Tax (Hamle 1, 2008 E.C.), Pension (7% / 11%), Payroll Register, and Journal Entries.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>3.1–3.3 Core Terms & Records</h3>
+        <ul>
+          <li><strong>Salaries vs. Wages:</strong> Salaries = monthly/annual; Wages = hourly/manual/weekly.</li>
+          <li><strong>3 Basic Records:</strong> (1) Payroll Register (Sheet), (2) Individual Employee Earnings Record, (3) Pay Checks.</li>
+          <li><strong>Gross Earnings:</strong> Basic Salary + Allowances + Overtime Earning + Bonus.</li>
+          <li><strong>Net Pay (Take-Home Pay):</strong> Gross Earnings − Total Deductions.</li>
+          <li><strong>Pension (Permanent Govt. Employees):</strong>
+            <ul>
+              <li>Employee deduction: <strong>7%</strong> of Basic Salary</li>
+              <li>Employer Payroll Tax Expense: <strong>11%</strong> of Basic Salary</li>
+              <li>Total to Pension Trust Fund: <strong>18%</strong> of Basic Salary</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <h3>Overtime Rates (Art. 33, Proc. 64/1975)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time of OT Work</th><th>Rate × Ordinary Hourly Rate</th></tr></thead>
+            <tbody>
+              <tr><td>Before 10:00 PM (6 AM–10 PM)</td><td><strong>1.25×</strong> (1¼)</td></tr>
+              <tr><td>10:00 PM to 6:00 AM</td><td><strong>1.50×</strong> (1½)</td></tr>
+              <tr><td>Weekly Rest Days</td><td><strong>2.00×</strong></td></tr>
+              <tr><td>Public Holidays</td><td><strong>2.50×</strong> (2½)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula">Ordinary Hourly Rate = Basic Salary ÷ Regular Hours (e.g., 160 hrs/month)</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>Schedule "A" Employment Income Tax</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Taxable Income (Br/month)</th><th>Rate</th><th>Deduction (Br)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0 – 600</td><td>0%</td><td>0</td></tr>
+              <tr><td>601 – 1,650</td><td>10%</td><td>60</td></tr>
+              <tr><td>1,651 – 3,200</td><td>15%</td><td>142.50</td></tr>
+              <tr><td>3,201 – 5,250</td><td>20%</td><td>302.50</td></tr>
+              <tr><td>5,251 – 7,800</td><td>25%</td><td>565</td></tr>
+              <tr><td>7,801 – 10,900</td><td>30%</td><td>955</td></tr>
+              <tr><td>Over 10,900</td><td>35%</td><td>1,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <h3>Tax-Exempt Income (Art. 13, Proc. 286/2002)</h3>
+        <ul>
+          <li>Casual employees (≤1 month in any 12-month period).</li>
+          <li>Employer pension/provident fund ≤15% of monthly salary.</li>
+          <li>Actual medical treatment paid by employer.</li>
+          <li><strong>Transport Allowance:</strong> Federal = exempt up to 25% of BS or Br 800; Addis Ababa/Dire Dawa = up to 15% of BS or Br 600.</li>
+          <li>Hardship (disturbance) allowance & duty travel reimbursements.</li>
+          <li>Domestic servants, diplomatic staff (reciprocity), board/study group allowances.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interactive Ethiopian Payroll Calculator -->
+    <div class="card searchable">
+      <h3>Interactive Ethiopian Payroll Calculator <span class="badge-success badge">Live Tool</span></h3>
+      <div class="calc-grid">
+        <div class="field"><label>Basic Salary (Br)</label><input type="number" id="payBS" value="9600" /></div>
+        <div class="field"><label>Taxable Allowance (Br)</label><input type="number" id="payTaxAllow" value="100" /></div>
+        <div class="field"><label>Non-Taxable Allowance (Br)</label><input type="number" id="payNonTaxAllow" value="0" /></div>
+        <div class="field"><label>Regular Hrs/Month</label><input type="number" id="payRegHrs" value="160" /></div>
+        <div class="field"><label>OT 6AM–10PM (1.25×) hrs</label><input type="number" id="ot125" value="10" /></div>
+        <div class="field"><label>OT 10PM–6AM (1.5×) hrs</label><input type="number" id="ot150" value="0" /></div>
+        <div class="field"><label>OT Rest Day (2.0×) hrs</label><input type="number" id="ot200" value="0" /></div>
+        <div class="field"><label>OT Holiday (2.5×) hrs</label><input type="number" id="ot250" value="0" /></div>
+        <div class="field"><label>Other Deductions (Br)</label><input type="number" id="payOtherDed" value="0" /></div>
+        <div class="field">
+          <label>Employee Type</label>
+          <select id="payType">
+            <option value="perm">Permanent (7% / 11% Pension)</option>
+            <option value="contract">Contractual (No Pension)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="calcPayroll()">Calculate Payroll</button>
+      <div id="payrollOutput" class="result-box" style="display:none;"></div>
+    </div>
+
+    <div class="card searchable">
+      <h3>Standard Payroll Journal Entries</h3>
+      <div class="je-box">1. Recording Salary Payment:
+   Salary Expense                              XXX (Grand Total Gross Earnings)
+       Employee Income Tax Payable                 XXX
+       Pension Contribution Payable (7%)           XXX
+       Credit Association / Other Payable          XXX
+       Cash                                        XXX (Total Net Pay)
+
+2. Recording Employer Payroll Tax Expense (11% of Permanent BS):
+   Payroll Tax Expense                         XXX
+       Pension Contribution Payable (11%)          XXX
+
+3. Paying Withholding & Payroll Taxes to Authority (ERCA):
+   Employee Income Tax Payable                 XXX
+   Pension Contribution Payable (18% total)    XXX
+       Cash                                        XXX</div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4: CORPORATIONS ==================== -->
+  <section id="ch4" class="chapter-panel">
+    <div class="hero">
+      <h2>Chapter 4: Accounting for Corporations</h2>
+      <p>Characteristics, share issuance (par, no-par, stated value, non-cash), treasury shares, preference shares, cumulative dividends, cash/share dividends, share splits, and retained earnings.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>4.1 Characteristics & Formation</h3>
+        <ul>
+          <li><strong>Advantages:</strong> Separate legal existence, limited liability, transferable ownership, ability to acquire capital, continuous life, professional management.</li>
+          <li><strong>Disadvantages:</strong> Separation of ownership & management, government regulations, additional (double) taxes.</li>
+          <li><strong>Organization costs:</strong> Always <em>expensed as incurred</em>.</li>
+          <li><strong>Shareholder Rights:</strong> (1) Vote, (2) Share earnings (dividends), (3) Preemptive right, (4) Residual claim on liquidation.</li>
+          <li><strong>Authorization of shares:</strong> No formal journal entry required.</li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <h3>4.2 Share Issuance & Treasury Shares</h3>
+        <ul>
+          <li><strong>Par/Stated Value Issued for Cash:</strong> Credit <em>Share Capital—Ordinary</em> for par/stated value; excess to <em>Share Premium—Ordinary</em>.</li>
+          <li><strong>No-Par (No Stated Value):</strong> Credit entire cash received to <em>Share Capital—Ordinary</em>.</li>
+          <li><strong>Non-Cash / Services:</strong> Record at FMV of consideration given up or received (whichever is more clearly determinable).</li>
+          <li><strong>Treasury Shares (Cost Method):</strong> Contra-equity account (deducted in Equity). <em>No gain or loss is ever recorded</em> on treasury stock transactions.
+            <ul>
+              <li>Sell above cost → Credit <em>Share Premium—Treasury</em>.</li>
+              <li>Sell below cost → Debit <em>Share Premium—Treasury</em> (up to balance), then <em>Retained Earnings</em>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>4.3 Dividends & Share Splits</h3>
+        <ul>
+          <li><strong>3 Cash Dividend Dates:</strong>
+            <ol>
+              <li><em>Declaration Date:</em> Dr. Cash Dividends / Cr. Dividends Payable.</li>
+              <li><em>Record Date:</em> No entry.</li>
+              <li><em>Payment Date:</em> Dr. Dividends Payable / Cr. Cash.</li>
+            </ol>
+          </li>
+          <li><strong>Cumulative Preference Shares:</strong> Unpaid prior-year dividends (dividends in arrears) are NOT a liability until declared, but must be disclosed in notes and paid before ordinary shareholders receive anything.</li>
+          <li><strong>Small Share Dividend (&lt;20–25%):</strong> Recorded at <em>Fair Market Value</em>.</li>
+          <li><strong>Large Share Dividend (&gt;20–25%):</strong> Recorded at <em>Par Value</em>.</li>
+          <li><strong>Share Split (e.g., 2-for-1):</strong> No journal entry. Increases shares, decreases par value, Total Equity unchanged.</li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <h3>4.4 Retained Earnings</h3>
+        <ul>
+          <li>Credit balance = cumulative net income retained; Debit balance = <strong>Deficit</strong>.</li>
+          <li><strong>Restrictions:</strong> Legal, contractual, or voluntary (disclosed in notes).</li>
+          <li><strong>Prior Period Adjustments:</strong> Corrections of prior mathematical/accounting errors adjust the <em>beginning balance of Retained Earnings</em>.</li>
+        </ul>
+        <div class="formula">Ending RE = Beginning RE ± Prior Period Adj. + Net Income − Dividends</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 5: PARTNERSHIPS ==================== -->
+  <section id="ch5" class="chapter-panel">
+    <div class="hero">
+      <h2>Chapter 5: Accounting for Partnerships</h2>
+      <p>Types, characteristics, formation, dividing net income (salary & interest allowances), admission (purchase vs. investment, bonus), withdrawal, and liquidation.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>5.1 Types & Characteristics</h3>
+        <ul>
+          <li><strong>General Partnership:</strong> All partners manage & assume unlimited liability.</li>
+          <li><strong>Limited Partnership:</strong> ≥1 general partner + ≥1 limited partner (investor only).</li>
+          <li><strong>LLP:</strong> Owners not personally responsible for business debts/other partners' actions.</li>
+          <li><strong>Key Characteristics:</strong> Ease of formation, mutual agency, unlimited liability, co-ownership of property, limited life, income participation.</li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <h3>5.2 Formation & Income Division</h3>
+        <ul>
+          <li><strong>Formation:</strong> Record contributed assets at agreed current values and assumed liabilities; difference credited to each partner's Capital account.</li>
+          <li><strong>Income Division:</strong> Allocate (1) Salary allowances, (2) Interest on capital, (3) Remaining income/loss by agreed ratio.</li>
+          <li><strong>If Allowances &gt; Net Income:</strong> The negative remainder is split using the agreed income-sharing ratio just like a net loss.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card searchable">
+        <h3>5.3 Admission & Withdrawal of a Partner</h3>
+        <ul>
+          <li><strong>Purchasing an Interest:</strong> Personal transaction. Total assets & total equity do NOT change. Only transfer Capital balances.</li>
+          <li><strong>Contributing Assets:</strong> Both total assets & total equity increase. Revalue existing assets first if needed.</li>
+          <li><strong>Bonus to Old Partners:</strong> New partner invests more than equity received → bonus credited to old partners in their profit/loss ratio.</li>
+          <li><strong>Bonus to New Partner:</strong> New partner receives more equity than cash invested → bonus debited to old partners in their P&L ratio.</li>
+          <li><strong>Withdrawal:</strong> Taking cash = capital (no bonus); taking &lt; capital (bonus to remaining); taking &gt; capital (bonus to withdrawing).</li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <h3>5.4 Four Steps of Partnership Liquidation</h3>
+        <ol>
+          <li><strong>Realization:</strong> Sell non-cash assets for cash; record Gain or Loss on Realization.</li>
+          <li><strong>Allocate Gain/Loss:</strong> Divide gain/loss to partners' Capital accounts using their income-and-loss ratio.</li>
+          <li><strong>Pay Liabilities:</strong> Pay off creditors with cash first.</li>
+          <li><strong>Distribute Remaining Cash:</strong> Pay partners based on their final <em>Capital account balances</em> (NOT P&L ratio!).</li>
+        </ol>
+        <div class="note">
+          <strong>Capital Deficiency:</strong> If a partner ends with a negative (debit) capital balance after absorbing losses, that partner must contribute cash to cover the deficiency before final distribution.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE QUIZ ==================== -->
+  <section id="quiz" class="chapter-panel">
+    <div class="hero">
+      <h2>Practice Quiz (All Chapters)</h2>
+      <p>Test your understanding directly from the concepts and multiple-choice questions in 2.pdf. Immediate feedback included.</p>
+    </div>
+    <div id="quizScore" class="card" style="display:flex;justify-content:space-between;align-items:center;">
+      <span><strong>Score:</strong> <span id="scoreVal">0</span> / <span id="totalVal">0</span></span>
+      <button class="btn" type="button" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+
+<script>
+  // Theme Toggle
+  const themeToggle = document.getElementById("themeToggle");
+  themeToggle.addEventListener("click", () => {
+    const isLight = document.body.getAttribute("data-theme") === "light";
+    document.body.setAttribute("data-theme", isLight ? "dark" : "light");
+    themeToggle.textContent = isLight ? "Light Mode" : "Dark Mode";
+  });
+
+  // Tab Navigation
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".chapter-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      panels.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Live Search Filter
+  const searchBox = document.getElementById("searchBox");
+  searchBox.addEventListener("input", () => {
+    const q = searchBox.value.trim().toLowerCase();
+    document.querySelectorAll(".searchable").forEach(el => {
+      if (!q || el.textContent.toLowerCase().includes(q)) {
+        el.classList.remove("hidden-by-search");
+      } else {
+        el.classList.add("hidden-by-search");
+      }
+    });
+  });
+
+  // Chapter 2: Depreciation Calculator
+  function calcDepreciation() {
+    const cost = parseFloat(document.getElementById("depCost").value) || 0;
+    const salvage = parseFloat(document.getElementById("depSalvage").value) || 0;
+    const life = Math.max(1, parseInt(document.getElementById("depLife").value, 10) || 1);
+    const method = document.getElementById("depMethod").value;
+
+    let rows = "";
+    let bv = cost;
+    let accum = 0;
+
+    if (method === "sl") {
+      const depBase = cost - salvage;
+      const annual = depBase / life;
+      for (let y = 1; y <= life; y++) {
+        accum += annual;
+        bv = cost - accum;
+        rows += `<tr><td>Year ${y}</td><td class="num">${annual.toFixed(2)}</td><td class="num">${accum.toFixed(2)}</td><td class="num">${bv.toFixed(2)}</td></tr>`;
+      }
+    } else {
+      const rate = (2 / life);
+      for (let y = 1; y <= life; y++) {
+        let annual = bv * rate;
+        if (bv - annual < salvage || y === life) {
+          annual = Math.max(0, bv - salvage);
+        }
+        accum += annual;
+        bv -= annual;
+        rows += `<tr><td>Year ${y}</td><td class="num">${annual.toFixed(2)}</td><td class="num">${accum.toFixed(2)}</td><td class="num">${bv.toFixed(2)}</td></tr>`;
+      }
+    }
+
+    document.getElementById("depResult").innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th class="num">Annual Expense</th><th class="num">Accum. Depr.</th><th class="num">Ending Book Value</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+  calcDepreciation();
+
+  // Chapter 3: Ethiopian Payroll Calculator
+  function calcPayroll() {
+    const bs = parseFloat(document.getElementById("payBS").value) || 0;
+    const taxAllow = parseFloat(document.getElementById("payTaxAllow").value) || 0;
+    const nonTaxAllow = parseFloat(document.getElementById("payNonTaxAllow").value) || 0;
+    const regHrs = Math.max(1, parseFloat(document.getElementById("payRegHrs").value) || 160);
+    const ot125 = parseFloat(document.getElementById("ot125").value) || 0;
+    const ot150 = parseFloat(document.getElementById("ot150").value) || 0;
+    const ot200 = parseFloat(document.getElementById("ot200").value) || 0;
+    const ot250 = parseFloat(document.getElementById("ot250").value) || 0;
+    const otherDed = parseFloat(document.getElementById("payOtherDed").value) || 0;
+    const type = document.getElementById("payType").value;
+
+    const hrRate = bs / regHrs;
+    const otEarn = (ot125 * hrRate * 1.25) + (ot150 * hrRate * 1.5) + (ot200 * hrRate * 2) + (ot250 * hrRate * 2.5);
+    const gross = bs + taxAllow + nonTaxAllow + otEarn;
+    const taxable = bs + taxAllow + otEarn;
+
+    let eit = 0;
+    if (taxable > 10900) eit = taxable * 0.35 - 1500;
+    else if (taxable > 7800) eit = taxable * 0.30 - 955;
+    else if (taxable > 5250) eit = taxable * 0.25 - 565;
+    else if (taxable > 3200) eit = taxable * 0.20 - 302.5;
+    else if (taxable > 1650) eit = taxable * 0.15 - 142.5;
+    else if (taxable > 600) eit = taxable * 0.10 - 60;
+
+    const empPension = type === "perm" ? bs * 0.07 : 0;
+    const erPension = type === "perm" ? bs * 0.11 : 0;
+    const totalDed = eit + empPension + otherDed;
+    const netPay = gross - totalDed;
+
+    const out = document.getElementById("payrollOutput");
+    out.style.display = "block";
+    out.innerHTML = `
+      <strong>Hourly Rate:</strong> Br ${hrRate.toFixed(2)} | <strong>OT Earning:</strong> Br ${otEarn.toFixed(2)}<br>
+      <strong>Gross Earning:</strong> Br ${gross.toFixed(2)} | <strong>Taxable Income:</strong> Br ${taxable.toFixed(2)}<br>
+      <strong>Income Tax (EIT):</strong> Br ${eit.toFixed(2)} | <strong>Employee Pension (7%):</strong> Br ${empPension.toFixed(2)} | <strong>Total Deductions:</strong> Br ${totalDed.toFixed(2)}<br>
+      <strong>Net Pay (Take-Home):</strong> <span style="font-size:1.1rem;font-weight:800;">Br ${netPay.toFixed(2)}</span><br>
+      <small style="color:var(--muted);">Employer Payroll Tax Expense (11% Pension): Br ${erPension.toFixed(2)} (Total Pension Payable: Br ${(empPension + erPension).toFixed(2)})</small>
+    `;
+  }
+
+  // Interactive Quiz Data (directly from PDF)
+  const questions = [
+    {
+      q: "Ch 1: Goods in transit should be included in the inventory of the buyer when the:",
+      opts: ["public carrier accepts the goods from the seller.", "goods reach the buyer.", "terms of sale are FOB destination.", "terms of sale are FOB shipping point."],
+      ans: 3,
+      exp: "Under FOB shipping point, legal title passes to the buyer as soon as the goods are shipped (accepted by the public carrier)."
+    },
+    {
+      q: "Ch 1: In periods of rising prices, average-cost will produce:",
+      opts: ["higher net income than FIFO.", "the same net income as FIFO.", "lower net income than FIFO.", "NI equal to specific identification."],
+      ans: 2,
+      exp: "During inflation, FIFO puts lower earlier costs in COGS, yielding higher net income. Average-cost yields higher COGS and lower net income."
+    },
+    {
+      q: "Ch 1: Ending inventory is understated by NT$122,000. The effects on current year COGS and Net Income are:",
+      opts: ["understated, overstated.", "overstated, understated.", "overstated, overstated.", "understated, understated."],
+      ans: 1,
+      exp: "COGS = Goods Available − Ending Inventory. Lower ending inventory makes COGS higher (overstated), which reduces Net Income (understated)."
+    },
+    {
+      q: "Ch 2: Depreciation is a process of:",
+      opts: ["valuation.", "cash accumulation.", "cost allocation.", "appraisal."],
+      ans: 2,
+      exp: "Depreciation allocates the cost of a plant asset to expense over its useful life in a rational and systematic manner."
+    },
+    {
+      q: "Ch 2: When there is a change in estimated depreciation:",
+      opts: ["previous depreciation should be corrected.", "current and future years' depreciation should be revised.", "only future years' depreciation should be revised.", "None of the above."],
+      ans: 1,
+      exp: "Changes in accounting estimates are handled prospectively—revising current and future years only, never prior periods."
+    },
+    {
+      q: "Ch 2: In exchanges of assets with commercial substance:",
+      opts: ["neither gains nor losses are recognized.", "gains, but not losses, are recognized.", "losses, but not gains, are recognized.", "both gains and losses are recognized immediately."],
+      ans: 3,
+      exp: "When an exchange has commercial substance, both gains and losses are recognized immediately."
+    },
+    {
+      q: "Ch 3: Under Ethiopian law (Proc. 64/1975), overtime performed on a public holiday is paid at:",
+      opts: ["1.25× ordinary hourly rate", "1.5× ordinary hourly rate", "2.0× ordinary hourly rate", "2.5× ordinary hourly rate"],
+      ans: 3,
+      exp: "Public holiday OT = 2.5×; Weekly rest day = 2×; 10 PM–6 AM = 1.5×; Before 10 PM = 1.25×."
+    },
+    {
+      q: "Ch 3: Total monthly pension contribution for permanent govt. employees in Ethiopia is:",
+      opts: ["11% (7% employer, 4% employee)", "18% (7% employee, 11% employer)", "15% (5% employee, 10% employer)", "7% employee only"],
+      ans: 1,
+      exp: "Employees contribute 7% of basic salary and employers contribute 11%, totaling 18% to the pension trust fund."
+    },
+    {
+      q: "Ch 4: In the Statement of Financial Position, the cost of treasury shares is deducted in:",
+      opts: ["expenses.", "revenues.", "equity.", "liabilities."],
+      ans: 2,
+      exp: "Treasury Shares is a contra-equity account deducted after Retained Earnings in the Equity section."
+    },
+    {
+      q: "Ch 4: Which of the following statements about small share dividends is true?",
+      opts: ["Debit Retained Earnings for par value.", "A small share dividend decreases total equity.", "Market price per share should be assigned to dividend shares.", "It changes par value per share."],
+      ans: 2,
+      exp: "Small share dividends (<20–25%) are recorded at Fair Market Value. Total equity stays unchanged."
+    },
+    {
+      q: "Ch 4: All of the following are reported in a retained earnings statement EXCEPT:",
+      opts: ["cash and share dividends.", "net income and net loss.", "sales revenue.", "prior period adjustments."],
+      ans: 2,
+      exp: "Sales revenue is reported on the Income Statement, not the Retained Earnings Statement."
+    },
+    {
+      q: "Ch 5: In partnership liquidation, after non-cash assets are sold and liabilities are paid, remaining cash is distributed based on:",
+      opts: ["income-and-loss ratio equally.", "final capital account balances.", "original investment amounts.", "partner seniority."],
+      ans: 1,
+      exp: "Gains/losses on realization use the P&L ratio, but the final cash distribution always goes according to ending Capital balances."
+    }
+  ];
+
+  let score = 0;
+  let answered = 0;
+
+  function renderQuiz() {
+    score = 0;
+    answered = 0;
+    document.getElementById("scoreVal").textContent = "0";
+    document.getElementById("totalVal").textContent = questions.length;
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = "";
+
+    questions.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "quiz-card";
+      card.innerHTML = `
+        <div class="quiz-q">${idx + 1}. ${item.q}</div>
+        <div class="quiz-options">
+          ${item.opts.map((opt, oIdx) => `<button type="button" class="opt-btn" data-q="${idx}" data-o="${oIdx}">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`).join("")}
+        </div>
+        <div class="quiz-exp" id="exp-${idx}"><strong>Explanation:</strong> ${item.exp}</div>
+      `;
+      container.appendChild(card);
+    });
+
+    container.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qIdx = parseInt(btn.dataset.q, 10);
+        const oIdx = parseInt(btn.dataset.o, 10);
+        const correct = questions[qIdx].ans;
+        const siblings = btn.parentElement.querySelectorAll(".opt-btn");
+        siblings.forEach(s => s.disabled = true);
+        if (oIdx === correct) {
+          btn.classList.add("correct");
+          score++;
+        } else {
+          btn.classList.add("wrong");
+          siblings[correct].classList.add("correct");
+        }
+        answered++;
+        document.getElementById("scoreVal").textContent = score;
+        document.getElementById(`exp-${qIdx}`).classList.add("show");
+      });
+    });
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+  }
+  renderQuiz();
+</script>
+</body>
+</html>
