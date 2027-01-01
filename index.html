@@ -175,11 +175,10 @@
     <a class="item free" href="blueprint.pdf" onclick="openPdfViewer('blueprint.pdf', 'Exit Exam Blueprint'); return false;">📋 Exit Exam Blueprint</a>
 
     <details class="course-card">
-      <summary class="item">1. Fundamentals of Accounting I</summary>
+      <summary class="item free">1. Fundamentals of Accounting I</summary>
       <div class="sub-links">
         <button type="button" class="sub-item free" onclick="openCoursePdf(0, '1. Fundamentals of Accounting I')">📄 Course PDF</button>
-        <a class="sub-item" href="fundamental-i-short-note.html" target="_blank" rel="noopener noreferrer">📝 Fundamental I short note</a>
-        <a class="sub-item" href="model1.html" target="_blank" rel="noopener noreferrer">🧪 Model Exit Exam 1</a>
+        <a class="sub-item free" href="fundamental-i-short-note.html" target="_blank" rel="noopener noreferrer">📝 Fundamental I short note</a>
       </div>
     </details>
 
@@ -188,11 +187,12 @@
       <div class="sub-links">
         <button type="button" class="sub-item" onclick="openCoursePdf(1, '2. Fundamentals of Accounting II')">📄 Course PDF</button>
         <a class="sub-item" href="fundamental-ii-short-note.html" target="_blank" rel="noopener noreferrer">📝 Fundamental II short note</a>
-        <a class="sub-item" href="model4.html" target="_blank" rel="noopener noreferrer">🧪 Model Exam 2</a>
       </div>
     </details>
   </div>
 
+  <a class="item" href="model1.html" target="_blank" rel="noopener noreferrer">Model Exit Exam 1</a>
+  <a class="item" href="model4.html" target="_blank" rel="noopener noreferrer">Model Exit Exam 2</a>
   <a class="item" href="model3.html" target="_blank" rel="noopener noreferrer">Model Exit Exam 3</a>
   <a class="item" href="exit-exam.html" target="_blank" rel="noopener noreferrer">Exit Exam 2015-2018</a>
 
@@ -375,6 +375,7 @@
   const lockedEls = [...document.querySelectorAll("#materials .item, #materials .sub-item")]
     .filter(el =>
       !el.classList.contains("free") &&
+      !el.closest(".course-card")?.querySelector("summary.item")?.classList.contains("free") &&
       !(el.getAttribute("href") || "").includes("blueprint") &&
       el.getAttribute("href") !== "model3.html"
     );
