@@ -21,6 +21,60 @@
   .about, #viewerBox { background:white; border-radius:12px; padding:12px; margin:15px auto 0; max-width:320px; box-shadow:0 2px 6px rgba(0,0,0,.06); }
   .photo { width:110px; height:110px; border-radius:50%; object-fit:cover; }
   .item { display:block; width:100%; max-width:320px; margin:8px auto; padding:11px; background:white; color:#1b5e20; font-weight:bold; font-size:14px; text-align:left; text-decoration:none; border:none; border-left:5px solid #f9a825; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+
+  /* Single-column course list */
+  #list {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-width:320px;
+    margin:8px auto;
+  }
+  #list > .item {
+    margin:0;
+  }
+  .course-card {
+    width:100%;
+    max-width:320px;
+    margin:0 auto;
+    background:white;
+    border-left:5px solid #f9a825;
+    border-radius:8px;
+    box-shadow:0 1px 4px rgba(0,0,0,.05);
+    overflow:hidden;
+    text-align:left;
+  }
+  .course-card > summary.item {
+    margin:0;
+    border:none;
+    border-left:none;
+    border-radius:0;
+    box-shadow:none;
+    cursor:pointer;
+    list-style:none;
+  }
+  .course-card > summary.item::-webkit-details-marker { display:none; }
+  .sub-links {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    padding:0 10px 10px;
+  }
+  .sub-item {
+    display:block;
+    width:100%;
+    padding:8px 10px;
+    font-size:13px;
+    font-weight:bold;
+    color:#1b5e20;
+    background:#f4f1ea;
+    border:none;
+    border-radius:6px;
+    text-decoration:none;
+    text-align:left;
+    cursor:pointer;
+  }
+
   .top-bar { max-width:320px; margin:0 auto 10px; display:flex; justify-content:space-between; align-items:center; }
   .top-bar button, #viewerBox button { width:auto; margin:0; }
   #viewerBox { display:none; position:fixed; top:0; left:0; right:0; bottom:0; max-width:none; margin:0; padding:4px; border-radius:0; z-index:20; }
@@ -49,7 +103,7 @@
   .banner-item { padding-right:48px; }
   @keyframes newsTicker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
 </style>
- <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b5e20">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
 </head>
@@ -104,7 +158,7 @@
     <span id="welcomeUser" style="font-weight:bold; color:#1b5e20;"></span>
     <button type="button" class="secondary-btn" onclick="logout()">Log out</button>
   </div>
-   <div class="banner">
+  <div class="banner">
     <div class="banner-track">
       <span class="banner-item">Accounting and Finance Exit Exam Material • 100% Pass Exam</span>
       <span class="banner-item">Accounting and Finance Exit Exam Material • 100% Pass Exam</span>
@@ -117,20 +171,38 @@
     <iframe id="pdfFrame"></iframe>
   </div>
 
-  <a class="item" href="blueprint.pdf" onclick="document.getElementById('viewerTitle').textContent='Exit Exam Blueprint'; document.getElementById('pdfFrame').style.display='block'; document.getElementById('pdfFrame').src='viewer.html?f=blueprint.pdf'; document.getElementById('viewerBox').style.display='block'; return false;">📋 Exit Exam Blueprint</a>
-  <div id="list"></div>
-  <a class="item" href="fundamental-i-short-note.html" target="_blank">Fundamental I short note</a>
-  <a class="item" href="fundamental-ii-short-note.html" target="_blank" rel="noopener noreferrer">Fundamental II short note</a>
-  <a class="item" href="model1.html" target="_blank">Model Exit Exam 1</a>
-  <a class="item" href="model4.html">Model Exit Exam 2</a>
-  <a class="item" href="model3.html" target="_blank">Model Exit Exam 3</a>
-  <a class="item" href="exit-exam.html" target="_blank">Exit Exam 2015-2018</a>
- <div class="about">
-  <h2>🤖 Google AI ይጠይቁ</h2>
-  <textarea id="aiQ" rows="3" placeholder="ጥያቄዎን እዚህ ይጻፉ..." style="width:100%; padding:8px; border:1px solid #1b5e20; border-radius:8px; font-size:14px;"></textarea>
-  <button type="button" onclick="var q=document.getElementById('aiQ').value.trim(); if(q) window.open('https://www.google.com/search?udm=50&q='+encodeURIComponent(q),'_blank');">ጠይቅ</button>
+  <div id="list">
+    <a class="item free" href="blueprint.pdf" onclick="openPdfViewer('blueprint.pdf', 'Exit Exam Blueprint'); return false;">📋 Exit Exam Blueprint</a>
+
+    <details class="course-card">
+      <summary class="item">1. Fundamentals of Accounting I</summary>
+      <div class="sub-links">
+        <button type="button" class="sub-item free" onclick="openCoursePdf(0, '1. Fundamentals of Accounting I')">📄 Course PDF</button>
+        <a class="sub-item" href="fundamental-i-short-note.html" target="_blank" rel="noopener noreferrer">📝 Fundamental I short note</a>
+        <a class="sub-item" href="model1.html" target="_blank" rel="noopener noreferrer">🧪 Model Exit Exam 1</a>
+      </div>
+    </details>
+
+    <details class="course-card">
+      <summary class="item">2. Fundamentals of Accounting II</summary>
+      <div class="sub-links">
+        <button type="button" class="sub-item" onclick="openCoursePdf(1, '2. Fundamentals of Accounting II')">📄 Course PDF</button>
+        <a class="sub-item" href="fundamental-ii-short-note.html" target="_blank" rel="noopener noreferrer">📝 Fundamental II short note</a>
+        <a class="sub-item" href="model4.html" target="_blank" rel="noopener noreferrer">🧪 Model Exam 2</a>
+      </div>
+    </details>
+  </div>
+
+  <a class="item" href="model3.html" target="_blank" rel="noopener noreferrer">Model Exit Exam 3</a>
+  <a class="item" href="exit-exam.html" target="_blank" rel="noopener noreferrer">Exit Exam 2015-2018</a>
+
+  <div class="about">
+    <h2>🤖 Google AI ይጠይቁ</h2>
+    <textarea id="aiQ" rows="3" placeholder="ጥያቄዎን እዚህ ይጻፉ..." style="width:100%; padding:8px; border:1px solid #1b5e20; border-radius:8px; font-size:14px;"></textarea>
+    <button type="button" onclick="var q=document.getElementById('aiQ').value.trim(); if(q) window.open('https://www.google.com/search?udm=50&q='+encodeURIComponent(q),'_blank');">ጠይቅ</button>
+  </div>
 </div>
-</div> 
+
 <div class="about">
   <h2>ስለ እኔ</h2>
   <img src="photo.jpg" alt="የBelachew ፎቶ" class="photo">
@@ -145,26 +217,48 @@
 </div>
 
 <script>
-  const courses = ["Fundamentals of Accounting I","Fundamentals of Accounting II","Intermediate Financial Accounting I","Intermediate Financial Accounting II","Advanced Financial Accounting I","Advanced Financial Accounting II","Cost and Management Accounting I","Cost and Management Accounting II","Financial Management I","Financial Management II","Financial Markets and Institutions","Auditing Principles and Practices I","Auditing Principles and Practices II","Public Finance and Taxation","Accounting for Public Sector and Civil Society"];
+  const courses = [
+    "Fundamentals of Accounting I",
+    "Fundamentals of Accounting II",
+    "Intermediate Financial Accounting I",
+    "Intermediate Financial Accounting II",
+    "Advanced Financial Accounting I",
+    "Advanced Financial Accounting II",
+    "Cost and Management Accounting I",
+    "Cost and Management Accounting II",
+    "Financial Management I",
+    "Financial Management II",
+    "Financial Markets and Institutions",
+    "Auditing Principles and Practices I",
+    "Auditing Principles and Practices II",
+    "Public Finance and Taxation",
+    "Accounting for Public Sector and Civil Society"
+  ];
   const $ = id => document.getElementById(id);
 
-  courses.forEach(function (course, i) {
+  async function openPdfViewer(file, title) {
+    let found = false;
+    try {
+      found = (await fetch(file, { method: "HEAD", cache: "no-store" })).ok;
+    } catch (e) {}
+    $("viewerTitle").textContent = title + (found ? "" : " — Coming soon");
+    $("pdfFrame").style.display = "block";
+    $("pdfFrame").src = "viewer.html?f=" + file;
+    $("viewerBox").style.display = "block";
+    $("viewerBox").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function openCoursePdf(index, label) {
+    openPdfViewer((index + 1) + ".pdf", label);
+  }
+
+  courses.slice(2).forEach(function (course, idx) {
+    const i = idx + 2;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "item";
     btn.textContent = (i + 1) + ". " + course;
-    btn.onclick = async function () {
-      const file = (i + 1) + ".pdf";
-      let found = false;
-      try {
-        found = (await fetch(file, { method: "HEAD", cache: "no-store" })).ok;
-      } catch (e) {}
-      $("viewerTitle").textContent = btn.textContent + (found ? "" : " — Coming soon");
-      $("pdfFrame").style.display = "block";
-      $("pdfFrame").src = "viewer.html?f=" + file;
-      $("viewerBox").style.display = "block";
-      $("viewerBox").scrollIntoView({ behavior: "smooth" });
-    };
+    btn.onclick = function () { openCoursePdf(i, btn.textContent); };
     $("list").appendChild(btn);
   });
 
@@ -194,7 +288,7 @@
   }
 </script>
 
-  <script type="module">
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import { initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
   import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
@@ -271,21 +365,25 @@
   });
 </script>
 
- <script type="module">
+<script type="module">
   import { getApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
   import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
   const auth = getAuth(getApp());
   const db = getFirestore(getApp());
-  const items = [...document.querySelectorAll("#materials .item")]
-    .filter(el => !(el.getAttribute("href") || "").includes("blueprint") && !el.textContent.startsWith("1. ") && el.getAttribute("href") !== "model3.html");
-  const names = items.map(el => el.textContent);
+  const lockedEls = [...document.querySelectorAll("#materials .item, #materials .sub-item")]
+    .filter(el =>
+      !el.classList.contains("free") &&
+      !(el.getAttribute("href") || "").includes("blueprint") &&
+      el.getAttribute("href") !== "model3.html"
+    );
+  const names = lockedEls.map(el => el.textContent);
   let paid = false;
 
   const box = document.createElement("div");
   box.style.cssText = "display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);padding:60px 15px;";
-    box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:320px;margin:auto">' +
+  box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:320px;margin:auto">' +
     '<img src="telebirr.png" alt="Telebirr" style="max-width:140px" onerror="this.remove()">' +
     '<h2>200 ብር</h2>' +
     '<p>Name: <b>Belachew</b></p>' +
@@ -321,7 +419,7 @@
     alert("ተልኳል። screenshot ወደ @be2716 ይላኩ።");
   };
 
-  const paint = () => items.forEach((el, i) => el.textContent = names[i] + (paid ? "" : " 🔒"));
+  const paint = () => lockedEls.forEach((el, i) => el.textContent = names[i] + (paid ? "" : " 🔒"));
   paint();
 
   onAuthStateChanged(auth, async function (user) {
@@ -334,11 +432,13 @@
   });
 
   $("materials").addEventListener("click", function (e) {
-    if (paid || !items.includes(e.target.closest(".item"))) return;
+    if (paid) return;
+    const target = e.target.closest(".item, .sub-item");
+    if (!target || !lockedEls.includes(target)) return;
     e.preventDefault();
     e.stopPropagation();
     box.style.display = "block";
   }, true);
-</script> 
+</script>
 </body>
 </html>
