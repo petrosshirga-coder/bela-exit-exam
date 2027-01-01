@@ -21,26 +21,6 @@
   .about, #viewerBox { background:white; border-radius:12px; padding:12px; margin:15px auto 0; max-width:320px; box-shadow:0 2px 6px rgba(0,0,0,.06); }
   .photo { width:110px; height:110px; border-radius:50%; object-fit:cover; }
   .item { display:block; width:100%; max-width:320px; margin:8px auto; padding:11px; background:white; color:#1b5e20; font-weight:bold; font-size:14px; text-align:left; text-decoration:none; border:none; border-left:5px solid #f9a825; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
-
-  /* 2-column grid for course list */
-  #list {
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:8px;
-    max-width:320px;
-    margin:8px auto;
-  }
-  #list .item {
-    margin:0;
-    padding:10px;
-    font-size:12.5px;
-    line-height:1.35;
-    overflow-wrap:anywhere;
-  }
-  @media (max-width:320px) {
-    #list { grid-template-columns:1fr; }
-  }
-
   .top-bar { max-width:320px; margin:0 auto 10px; display:flex; justify-content:space-between; align-items:center; }
   .top-bar button, #viewerBox button { width:auto; margin:0; }
   #viewerBox { display:none; position:fixed; top:0; left:0; right:0; bottom:0; max-width:none; margin:0; padding:4px; border-radius:0; z-index:20; }
@@ -69,7 +49,7 @@
   .banner-item { padding-right:48px; }
   @keyframes newsTicker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
 </style>
-<link rel="manifest" href="manifest.json">
+ <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b5e20">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
 </head>
@@ -124,7 +104,7 @@
     <span id="welcomeUser" style="font-weight:bold; color:#1b5e20;"></span>
     <button type="button" class="secondary-btn" onclick="logout()">Log out</button>
   </div>
-  <div class="banner">
+   <div class="banner">
     <div class="banner-track">
       <span class="banner-item">Accounting and Finance Exit Exam Material • 100% Pass Exam</span>
       <span class="banner-item">Accounting and Finance Exit Exam Material • 100% Pass Exam</span>
@@ -145,13 +125,12 @@
   <a class="item" href="model4.html">Model Exit Exam 2</a>
   <a class="item" href="model3.html" target="_blank">Model Exit Exam 3</a>
   <a class="item" href="exit-exam.html" target="_blank">Exit Exam 2015-2018</a>
-  <div class="about">
-    <h2>🤖 Google AI ይጠይቁ</h2>
-    <textarea id="aiQ" rows="3" placeholder="ጥያቄዎን እዚህ ይጻፉ..." style="width:100%; padding:8px; border:1px solid #1b5e20; border-radius:8px; font-size:14px;"></textarea>
-    <button type="button" onclick="var q=document.getElementById('aiQ').value.trim(); if(q) window.open('https://www.google.com/search?udm=50&q='+encodeURIComponent(q),'_blank');">ጠይቅ</button>
-  </div>
+ <div class="about">
+  <h2>🤖 Google AI ይጠይቁ</h2>
+  <textarea id="aiQ" rows="3" placeholder="ጥያቄዎን እዚህ ይጻፉ..." style="width:100%; padding:8px; border:1px solid #1b5e20; border-radius:8px; font-size:14px;"></textarea>
+  <button type="button" onclick="var q=document.getElementById('aiQ').value.trim(); if(q) window.open('https://www.google.com/search?udm=50&q='+encodeURIComponent(q),'_blank');">ጠይቅ</button>
 </div>
-
+</div> 
 <div class="about">
   <h2>ስለ እኔ</h2>
   <img src="photo.jpg" alt="የBelachew ፎቶ" class="photo">
@@ -215,7 +194,7 @@
   }
 </script>
 
-<script type="module">
+  <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import { initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
   import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
@@ -292,7 +271,7 @@
   });
 </script>
 
-<script type="module">
+ <script type="module">
   import { getApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
   import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
@@ -306,7 +285,7 @@
 
   const box = document.createElement("div");
   box.style.cssText = "display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);padding:60px 15px;";
-  box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:320px;margin:auto">' +
+    box.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;max-width:320px;margin:auto">' +
     '<img src="telebirr.png" alt="Telebirr" style="max-width:140px" onerror="this.remove()">' +
     '<h2>200 ብር</h2>' +
     '<p>Name: <b>Belachew</b></p>' +
@@ -360,6 +339,6 @@
     e.stopPropagation();
     box.style.display = "block";
   }, true);
-</script>
+</script> 
 </body>
 </html>
