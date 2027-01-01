@@ -23,62 +23,18 @@
   .item { display:block; width:100%; max-width:320px; margin:8px auto; padding:11px; background:white; color:#1b5e20; font-weight:bold; font-size:14px; text-align:left; text-decoration:none; border:none; border-left:5px solid #f9a825; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
 
   /* Single-column course list */
-  #list {
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    max-width:320px;
-    margin:8px auto;
-  }
-  #list > .item {
-    margin:0;
-  }
-  .course-card {
-    width:100%;
-    max-width:320px;
-    margin:0 auto;
-    background:white;
-    border-left:5px solid #f9a825;
-    border-radius:8px;
-    box-shadow:0 1px 4px rgba(0,0,0,.05);
-    overflow:hidden;
-    text-align:left;
-  }
-  .course-card > summary.item {
-    margin:0;
-    border:none;
-    border-left:none;
-    border-radius:0;
-    box-shadow:none;
-    cursor:pointer;
-    list-style:none;
-  }
+  #list { display:flex; flex-direction:column; gap:8px; max-width:320px; margin:8px auto; }
+  #list > .item { margin:0; }
+  .course-card { width:100%; max-width:320px; margin:0 auto; background:white; border-left:5px solid #f9a825; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.05); overflow:hidden; text-align:left; }
+  .course-card > summary.item { margin:0; border:none; border-radius:0; box-shadow:none; cursor:pointer; list-style:none; }
   .course-card > summary.item::-webkit-details-marker { display:none; }
-  .sub-links {
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    padding:0 10px 10px;
-  }
-  .sub-item {
-    display:block;
-    width:100%;
-    padding:8px 10px;
-    font-size:13px;
-    font-weight:bold;
-    color:#1b5e20;
-    background:#f4f1ea;
-    border:none;
-    border-radius:6px;
-    text-decoration:none;
-    text-align:left;
-    cursor:pointer;
-  }
+  .sub-links { display:flex; flex-direction:column; gap:6px; padding:0 10px 10px; }
+  .sub-item { display:block; width:100%; max-width:none; margin:0; padding:8px 10px; font-size:13px; font-weight:bold; color:#1b5e20; background:#f4f1ea; border:none; border-radius:6px; text-decoration:none; text-align:left; cursor:pointer; }
 
   .top-bar { max-width:320px; margin:0 auto 10px; display:flex; justify-content:space-between; align-items:center; }
   .top-bar button, #viewerBox button { width:auto; margin:0; }
   #viewerBox { display:none; position:fixed; top:0; left:0; right:0; bottom:0; max-width:none; margin:0; padding:4px; border-radius:0; z-index:20; }
-  #viewerTitle { display:block; color:#1b5e20; margin-bottom:6px; font-size:13px; margin:2px 0; }
+  #viewerTitle { display:block; color:#1b5e20; font-size:13px; margin:2px 0; }
   #viewerBox button { font-size:12px; padding:4px 14px; }
   #pdfFrame { width:100%; height:calc(100% - 60px); border:0; margin-top:4px; }
   .banner {
@@ -102,14 +58,7 @@
   .banner-track:hover { animation-play-state:paused; }
   .banner-item { padding-right:48px; }
   @keyframes newsTicker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
-</style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1b5e20">
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-</head>
-<body>
-<div id="splash"><div class="logo">BELA<small>EXIT EXAM</small></div><div class="load"></div></div>
-<style>
+
   #splash { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(135deg,#1b5e20,#0d47a1); transition:opacity .6s, visibility .6s; }
   #splash .logo { color:#ffd54f; font-size:56px; font-weight:bold; text-align:center; animation:enter 1.4s ease both; }
   #splash small { display:block; color:#fff; font-size:20px; letter-spacing:6px; }
@@ -117,6 +66,12 @@
   @keyframes enter { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:scale(1); } }
   @keyframes turn { to { transform:rotate(360deg); } }
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b5e20">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</head>
+<body>
+<div id="splash"><div class="logo">BELA<small>EXIT EXAM</small></div><div class="load"></div></div>
 <script>
   addEventListener("load", function () {
     setTimeout(function () {
@@ -178,7 +133,7 @@
       <summary class="item free">1. Fundamentals of Accounting I</summary>
       <div class="sub-links">
         <button type="button" class="sub-item free" onclick="openCoursePdf(0, '1. Fundamentals of Accounting I')">📄 Course PDF</button>
-        <a class="sub-item free" href="fundamental-i-short-note.html" target="_blank" rel="noopener noreferrer">📝 Fundamental I short note</a>
+        <a class="sub-item free" href="fundamental-i-short-note.html">📝 Fundamental I short note</a>
       </div>
     </details>
 
@@ -186,15 +141,15 @@
       <summary class="item">2. Fundamentals of Accounting II</summary>
       <div class="sub-links">
         <button type="button" class="sub-item" onclick="openCoursePdf(1, '2. Fundamentals of Accounting II')">📄 Course PDF</button>
-        <a class="sub-item" href="fundamental-ii-short-note.html" target="_blank" rel="noopener noreferrer">📝 Fundamental II short note</a>
+        <a class="sub-item" href="fundamental-ii-short-note.html">📝 Fundamental II short note</a>
       </div>
     </details>
   </div>
 
-  <a class="item" href="model1.html" target="_blank" rel="noopener noreferrer">Model Exit Exam 1</a>
-  <a class="item" href="model4.html" target="_blank" rel="noopener noreferrer">Model Exit Exam 2</a>
-  <a class="item" href="model3.html" target="_blank" rel="noopener noreferrer">Model Exit Exam 3</a>
-  <a class="item" href="exit-exam.html" target="_blank" rel="noopener noreferrer">Exit Exam 2015-2018</a>
+  <a class="item" href="model1.html">Model Exit Exam 1</a>
+  <a class="item" href="model4.html">Model Exit Exam 2</a>
+  <a class="item" href="model3.html">Model Exit Exam 3</a>
+  <a class="item" href="exit-exam.html">Exit Exam 2015-2018</a>
 
   <div class="about">
     <h2>🤖 Google AI ይጠይቁ</h2>
@@ -235,17 +190,39 @@
     "Accounting for Public Sector and Civil Society"
   ];
   const $ = id => document.getElementById(id);
+  let viewerOpen = false;
 
-  async function openPdfViewer(file, title) {
-    let found = false;
-    try {
-      found = (await fetch(file, { method: "HEAD", cache: "no-store" })).ok;
-    } catch (e) {}
-    $("viewerTitle").textContent = title + (found ? "" : " — Coming soon");
-    $("pdfFrame").style.display = "block";
-    $("pdfFrame").src = "viewer.html?f=" + file;
+  // Load into the frame without adding a history entry
+  function showViewer(url, title) {
+    $("viewerTitle").textContent = title;
     $("viewerBox").style.display = "block";
-    $("viewerBox").scrollIntoView({ behavior: "smooth" });
+    $("pdfFrame").contentWindow.location.replace(url);
+    if (!viewerOpen) {
+      viewerOpen = true;
+      history.pushState({ viewer: 1 }, "");
+    }
+  }
+
+  function wipeViewer() {
+    const old = $("pdfFrame"), fresh = old.cloneNode(false);
+    fresh.removeAttribute("src");
+    old.replaceWith(fresh);
+    $("viewerBox").style.display = "none";
+  }
+
+  // The phone's Back button closes the viewer instead of leaving the site
+  window.addEventListener("popstate", function () {
+    viewerOpen = false;
+    wipeViewer();
+  });
+
+  function closeViewer() {
+    if (viewerOpen) history.back();
+    else wipeViewer();
+  }
+
+  function openPdfViewer(file, title) {
+    showViewer("viewer.html?f=" + file, title);
   }
 
   function openCoursePdf(index, label) {
@@ -262,10 +239,13 @@
     $("list").appendChild(btn);
   });
 
-  function closeViewer() {
-    $("pdfFrame").src = "about:blank";
-    $("viewerBox").style.display = "none";
-  }
+  // Notes and exams open inside the same page
+  $("materials").addEventListener("click", function (e) {
+    const a = e.target.closest("a.item, a.sub-item");
+    if (!a || !/\.html$/.test(a.getAttribute("href"))) return;
+    e.preventDefault();
+    showViewer(a.getAttribute("href"), a.textContent);
+  });
 
   function clearForms() {
     $("loginForm").reset();
@@ -432,6 +412,7 @@
     paint();
   });
 
+  // Capture phase: runs first, so locked items never open
   $("materials").addEventListener("click", function (e) {
     if (paid) return;
     const target = e.target.closest(".item, .sub-item");
