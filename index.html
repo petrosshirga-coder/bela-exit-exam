@@ -22,7 +22,6 @@
   .photo { width:110px; height:110px; border-radius:50%; object-fit:cover; }
   .item { display:block; width:100%; max-width:320px; margin:8px auto; padding:11px; background:white; color:#1b5e20; font-weight:bold; font-size:14px; text-align:left; text-decoration:none; border:none; border-left:5px solid #f9a825; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
 
-  /* Single-column course list */
   #list { display:flex; flex-direction:column; gap:8px; max-width:320px; margin:8px auto; }
   #list > .item { margin:0; }
   .course-card { width:100%; max-width:320px; margin:0 auto; background:white; border-left:5px solid #f9a825; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.05); overflow:hidden; text-align:left; }
@@ -128,22 +127,6 @@
 
   <div id="list">
     <a class="item free" href="blueprint.pdf" onclick="openPdfViewer('blueprint.pdf', 'Exit Exam Blueprint'); return false;">📋 Exit Exam Blueprint</a>
-
-    <details class="course-card">
-      <summary class="item free">1. Fundamentals of Accounting I</summary>
-      <div class="sub-links">
-        <button type="button" class="sub-item free" onclick="openCoursePdf(0, '1. Fundamentals of Accounting I')">📄 Course PDF</button>
-        <a class="sub-item free" href="fundamental-i-short-note.html">📝 Fundamental I short note</a>
-      </div>
-    </details>
-
-    <details class="course-card">
-      <summary class="item">2. Fundamentals of Accounting II</summary>
-      <div class="sub-links">
-        <button type="button" class="sub-item" onclick="openCoursePdf(1, '2. Fundamentals of Accounting II')">📄 Course PDF</button>
-        <a class="sub-item" href="fundamental-ii-short-note.html">📝 Fundamental II short note</a>
-      </div>
-    </details>
   </div>
 
   <a class="item" href="model1.html">Model Exit Exam 1</a>
@@ -173,30 +156,32 @@
 
 <script>
   const courses = [
-    "Fundamentals of Accounting I",
-    "Fundamentals of Accounting II",
-    "Intermediate Financial Accounting I",
-    "Intermediate Financial Accounting II",
-    "Advanced Financial Accounting I",
-    "Advanced Financial Accounting II",
-    "Cost and Management Accounting I",
-    "Cost and Management Accounting II",
-    "Financial Management I",
-    "Financial Management II",
-    "Financial Markets and Institutions",
-    "Auditing Principles and Practices I",
-    "Auditing Principles and Practices II",
-    "Public Finance and Taxation",
-    "Accounting for Public Sector and Civil Society"
+    { name: "Fundamentals of Accounting I", note: "fundamental-i-short-note.html", noteLabel: "📝 Fundamental I short note", free: true },
+    { name: "Fundamentals of Accounting II", note: "fundamental-ii-short-note.html", noteLabel: "📝 Fundamental II short note" },
+    { name: "Intermediate Financial Accounting I", note: "sub/Intermediate-Accounting-I-Full-Notes.html", noteLabel: "📝 Intermediate I full note" },
+    { name: "Intermediate Financial Accounting II", note: "sub/4.html" },
+    { name: "Advanced Financial Accounting I", note: "sub/5.html" },
+    { name: "Advanced Financial Accounting II", note: "sub/6.html" },
+    { name: "Cost and Management Accounting I", note: "sub/7.html" },
+    { name: "Cost and Management Accounting II", note: "sub/8.html" },
+    { name: "Financial Management I", note: "sub/9.html" },
+    { name: "Financial Management II", note: "sub/10.html" },
+    { name: "Financial Markets and Institutions", note: "sub/11.html" },
+    { name: "Auditing Principles and Practices I", note: "sub/12.html" },
+    { name: "Auditing Principles and Practices II", note: "sub/13.html" },
+    { name: "Public Finance and Taxation", note: "sub/14.html" },
+    { name: "Accounting for Public Sector and Civil Society", note: "sub/15.html" }
   ];
+
   const $ = id => document.getElementById(id);
   let viewerOpen = false;
 
-  // Load into the frame without adding a history entry
   function showViewer(url, title) {
     $("viewerTitle").textContent = title;
     $("viewerBox").style.display = "block";
-    $("pdfFrame").contentWindow.location.replace(url);
+    const frame = $("pdfFrame");
+    if (frame.contentWindow) frame.contentWindow.location.replace(url);
+    else frame.src = url;
     if (!viewerOpen) {
       viewerOpen = true;
       history.pushState({ viewer: 1 }, "");
@@ -210,7 +195,6 @@
     $("viewerBox").style.display = "none";
   }
 
-  // The phone's Back button closes the viewer instead of leaving the site
   window.addEventListener("popstate", function () {
     viewerOpen = false;
     wipeViewer();
@@ -229,19 +213,63 @@
     openPdfViewer((index + 1) + ".pdf", label);
   }
 
-  courses.slice(2).forEach(function (course, idx) {
-    const i = idx + 2;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "item";
-    btn.textContent = (i + 1) + ". " + course;
-    btn.onclick = function () { openCoursePdf(i, btn.textContent); };
-    $("list").appendChild(btn);
+  async function openNote(url, label) {
+    let found = false;
+    try {
+      const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+      found = res.ok;
+    } catch (e) {}
+    if (!found) {
+      $("viewerTitle").textContent = label + " — Coming soon";
+      $("viewerBox").style.display = "block";
+      const frame = $("pdfFrame");
+      frame.srcdoc = "<body style='font-family:sans-serif;text-align:center;padding:40px;color:#1b5e20;'><h2>Coming soon</h2><p>ይህ short note በቅርቡ ይጫናል።</p></body>";
+      if (!viewerOpen) {
+        viewerOpen = true;
+        history.pushState({ viewer: 1 }, "");
+      }
+      return;
+    }
+    showViewer(url, label);
+  }
+
+  courses.forEach(function (course, i) {
+    const label = (i + 1) + ". " + course.name;
+    const details = document.createElement("details");
+    details.className = "course-card";
+
+    const summary = document.createElement("summary");
+    summary.className = "item" + (course.free ? " free" : "");
+    summary.textContent = label;
+    details.appendChild(summary);
+
+    const sub = document.createElement("div");
+    sub.className = "sub-links";
+
+    const pdfBtn = document.createElement("button");
+    pdfBtn.type = "button";
+    pdfBtn.className = "sub-item" + (course.free ? " free" : "");
+    pdfBtn.textContent = "📄 Course PDF";
+    pdfBtn.onclick = function () { openCoursePdf(i, label); };
+    sub.appendChild(pdfBtn);
+
+    const noteLink = document.createElement("a");
+    noteLink.className = "sub-item" + (course.free ? " free" : "");
+    noteLink.href = course.note;
+    noteLink.textContent = course.noteLabel || "📝 Short / Full note";
+    noteLink.onclick = function (e) {
+      e.preventDefault();
+      openNote(course.note, label + " — Note");
+    };
+    sub.appendChild(noteLink);
+
+    details.appendChild(sub);
+    $("list").appendChild(details);
   });
 
-  // Notes and exams open inside the same page
+  // Model & Exit exam HTML links open inside the viewer
   $("materials").addEventListener("click", function (e) {
-    const a = e.target.closest("a.item, a.sub-item");
+    const a = e.target.closest("a.item");
     if (!a || !/\.html$/.test(a.getAttribute("href"))) return;
     e.preventDefault();
     showViewer(a.getAttribute("href"), a.textContent);
@@ -412,7 +440,6 @@
     paint();
   });
 
-  // Capture phase: runs first, so locked items never open
   $("materials").addEventListener("click", function (e) {
     if (paid) return;
     const target = e.target.closest(".item, .sub-item");
