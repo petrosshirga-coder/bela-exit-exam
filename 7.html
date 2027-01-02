@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cost and Management Accounting I — Bela Exit Exam</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+    line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(135deg, #1b5e20, #0d47a1);
+    color: #ffd54f;
+    padding: 22px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 0.4px;
+  }
+  header p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #e8f5e9;
+    font-weight: 600;
+  }
+  .container {
+    max-width: 980px;
+    margin: 18px auto;
+    padding: 24px 22px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  h2.chapter-heading {
+    background: #1b5e20;
+    color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 19px;
+    margin: 34px 0 14px;
+    border-left: 6px solid #ffd54f;
+  }
+  h2.chapter-heading:first-of-type {
+    margin-top: 6px;
+  }
+  h3 {
+    color: #0d47a1;
+    font-size: 16.5px;
+    margin: 22px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+  h4 {
+    color: #1b5e20;
+    font-size: 15px;
+    margin: 14px 0 6px;
+  }
+  p {
+    margin: 8px 0;
+    font-size: 15px;
+    text-align: left;
+  }
+  ul, ol {
+    margin: 8px 0 12px 22px;
+    padding: 0;
+  }
+  li {
+    margin: 6px 0;
+    font-size: 14.5px;
+  }
+  .box-note {
+    background: #f0fdf4;
+    border-left: 4px solid #1b5e20;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .box-example {
+    background: #eff6ff;
+    border-left: 4px solid #0d47a1;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+  .box-exam {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 14px 0;
+  }
+  .formula {
+    background: #f1f5f9;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 14px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1b5e20;
+    color: #ffd54f;
+    font-weight: bold;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .je-table td:first-child { width: 58%; }
+  .je-table td:nth-child(2), .je-table td:nth-child(3) {
+    width: 21%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .indent { padding-left: 28px !important; }
+  .back-top {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #1b5e20;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+    color: #64748b;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    .container { margin: 8px; padding: 14px 12px; }
+    h2.chapter-heading { font-size: 17px; }
+    p, li { font-size: 14px; }
+    table { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <h1>Cost and Management Accounting I</h1>
+  <p>Bela Exit Exam</p>
+</header>
+
+<div class="container">
+
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <h2 id="ch1" class="chapter-heading">Chapter One: Introduction (ምዕራፍ አንድ፡ መግቢያ)</h2>
+
+  <h3>1.1 Purpose of an Accounting System (የአካውንቲንግ ሥርዓት ዓላማ)</h3>
+  <p><strong>English:</strong> Accounting is an information system that identifies, measures, records, summarizes, and communicates economic data to help users make informed judgments and decisions. It divides into three overlapping branches: <strong>Financial Accounting</strong> (external reporting under GAAP/IFRS), <strong>Management Accounting</strong> (internal planning, control, and decision-making), and <strong>Cost Accounting</strong> (measuring, accumulating, and reporting financial and non-financial acquisition or consumption costs of a <em>cost object</em>).</p>
+  <p><strong>አማርኛ፦</strong> አካውንቲንግ ኢኮኖሚያዊ መረጃዎችን ለይቶ፣ መዝግቦ እና አጠቃሎ ለውሳኔ የሚያቀርብ የመረጃ ሥርዓት ነው። በሦስት ይከፈላል፦ <strong>ፋይናንሻል አካውንቲንግ</strong> (ለውጭ አካላት በGAAP/IFRS የሚዘጋጅ)፣ <strong>ማኔጅመንት አካውንቲንግ</strong> (ለውስጥ ዕቅድ፣ ቁጥጥር እና ውሳኔ)፣ እና <strong>ኮስት አካውንቲንግ</strong> (የ<em>cost object</em> ወጪን መለካት፣ መሰብሰብ እና ሪፖርት ማድረግ)።</p>
+  <ul>
+    <li><strong>Purpose 1 — Routine Internal Reporting for Cost Planning &amp; Control:</strong> Helps managers plan operations, budget costs, control activities, and evaluate performance.</li>
+    <li><strong>Purpose 2 — Routine Internal Reporting on Profitability:</strong> Measures profitability of products, brands, customers, departments, and distribution channels.</li>
+    <li><strong>Purpose 3 — Non-Routine Internal Reporting for Strategic/Tactical Decisions:</strong> Supports special decisions such as introducing new products, buying equipment, pricing, or accepting special orders.</li>
+    <li><strong>Purpose 4 — External Reporting:</strong> Prepares financial statements for external parties (investors, creditors, regulators, tax authorities) complying with GAAP/IFRS.</li>
+  </ul>
+
+  <h3>1.2 Comparisons Among Accounting Systems (የአካውንቲንግ ሥርዓቶች ንጽጽር)</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Dimension</th><th>Management Accounting</th><th>Financial Accounting</th></tr>
+      <tr><td><strong>Report Format</strong></td><td>Flexible, driven by managerial need</td><td>Standardized GAAP/IFRS/FASB format</td></tr>
+      <tr><td><strong>Primary Purposes</strong></td><td>Planning, control, performance appraisal, decision-making</td><td>Historical stewardship &amp; external reporting</td></tr>
+      <tr><td><strong>Primary Users</strong></td><td>Internal managers, employees, divisions</td><td>Owners, creditors, regulators, tax authorities</td></tr>
+      <tr><td><strong>Measurement Units</strong></td><td>Historical/future currency, physical &amp; non-monetary metrics</td><td>Historical monetary units</td></tr>
+      <tr><td><strong>Nature &amp; Frequency</strong></td><td>Future-oriented, estimates allowed, on-demand/periodic</td><td>Historical, objective, audited, regular (annual/quarterly)</td></tr>
+      <tr><td><strong>Legal Compulsion</strong></td><td>Discretionary (cost-benefit driven)</td><td>Legally compulsory</td></tr>
+    </table>
+  </div>
+
+  <h3>1.3 Management Accounting Guidelines (የአስተዳደር አካውንቲንግ መመሪያዎች)</h3>
+  <ol>
+    <li><strong>Cost-Benefit Approach (የወጪ-ጥቅም አቀራረብ):</strong> Resources should be spent collecting and analyzing accounting information only when expected benefits exceed expected costs.</li>
+    <li><strong>Behavioral &amp; Technical Considerations (የባህሪ እና ቴክኒካል ግምት):</strong> Systems must provide technically sound information while motivating employees and managers to act in the organization's best interest.</li>
+    <li><strong>Different Costs for Different Purposes (ለተለያየ ዓላማ የተለያየ ወጪ):</strong> A cost concept useful for external inventory valuation or tax reporting may differ from what is needed for internal pricing or performance evaluation.</li>
+  </ol>
+
+  <h3>1.4 Management Philosophies of Continuous Improvement (የቀጣይ መሻሻል ፍልስፍናዎች)</h3>
+  <ul>
+    <li><strong>JIT (Just-in-Time):</strong> Acquire materials and produce goods only as needed to eliminate inventory holding costs and waste.</li>
+    <li><strong>TQM (Total Quality Management):</strong> Embed quality into every organizational process to prevent defects and eliminate quality-related waste.</li>
+    <li><strong>ABM (Activity-Based Management):</strong> Analyze activities and their cost drivers to distinguish value-added from non-value-added activities and improve efficiency.</li>
+    <li><strong>TOC (Theory of Constraints):</strong> Identify system bottlenecks (limiting factors) and focus resources there to maximize throughput and profitability.</li>
+  </ul>
+
+  <h3>1.5 Ethical Considerations in Management Accounting (የሥነ-ምግባር መርሆዎች)</h3>
+  <div class="box-note">
+    <strong>IMA Ethical Standards (4 Pillars):</strong>
+    <ul>
+      <li><strong>Competence (ብቃት):</strong> Maintain professional expertise, follow applicable laws/standards, and provide accurate, timely, and clear information while disclosing limitations.</li>
+      <li><strong>Confidentiality (ሚስጥር ጠባቂነት):</strong> Keep information confidential except when legally required to disclose; never use confidential info for unethical or illegal advantage.</li>
+      <li><strong>Integrity (ታማኝነት/ጽናት):</strong> Mitigate conflicts of interest, avoid activities that discredit the profession, and abstain from conduct harming ethical goals.</li>
+      <li><strong>Credibility / Objectivity (ተዓማኒነት/ገለልተኝነት):</strong> Communicate fairly and objectively, disclosing all relevant information and any delays or deficiencies in controls.</li>
+    </ul>
+  </div>
+  <a href="#top" class="back-top">↑ Back to Top / ወደ ላይ</a>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <h2 id="ch2" class="chapter-heading">Chapter Two: Introduction to Cost Terms and Cost Classifications (ምዕራፍ ሁለት፡ የወጪ ቃላት እና ምደባዎች)</h2>
+
+  <h3>2.1–2.3 Cost Terminologies &amp; Cost vs. Expense (ወጪ እና ወጪ-ምዝገባ ልዩነት)</h3>
+  <p><strong>Cost (ወጪ):</strong> A resource sacrificed or foregone to achieve a specific objective, usually measured in monetary terms. Initially, an unexpired cost is recorded as an <strong>asset</strong> (e.g., inventory, prepaid rent, equipment). <strong>Expense (የተጠቀመ ወጪ):</strong> An expired cost consumed in generating revenue during an accounting period. <strong>Loss:</strong> An expired cost with no compensating revenue benefit (e.g., fire damage, abnormal spoilage). Dividends are distributions to owners, not costs or expenses.</p>
+
+  <h3>2.4 Costs in a Manufacturing Firm &amp; 2.5 Cost Classifications (የማኑፋክቸሪንግ ወጪዎች እና ምደባዎች)</h3>
+  <ul>
+    <li><strong>Direct vs. Indirect Costs (ቀጥተኛ እና ቀጥተኛ ያልሆነ):</strong> Direct costs (Direct Materials — DM, Direct Labor — DL) can be traced economically and conveniently to a cost object. Indirect costs (Manufacturing Overhead — MOH) cannot be traced directly and must be allocated.</li>
+    <li><strong>Variable, Fixed, and Mixed Costs (ተለዋዋጭ፣ ቋሚ እና ድብልቅ):</strong>
+      <ul>
+        <li><em>Variable Cost:</em> Changes in total in direct proportion to activity level; <strong>unit variable cost stays constant</strong>.</li>
+        <li><em>Fixed Cost:</em> Remains constant in total within the <em>relevant range</em>; <strong>unit fixed cost decreases as activity rises</strong>.</li>
+        <li><em>Mixed (Semi-variable) Cost:</em> Contains both fixed and variable components (e.g., utility bill with base charge plus usage rate).</li>
+      </ul>
+    </li>
+    <li><strong>Product (Inventoriable) vs. Period Costs (የምርት እና የጊዜ ወጪ):</strong> Product costs (DM, DL, MOH) attach to inventory on the balance sheet until sold, becoming COGS. Period costs (selling and administrative expenses) are expensed on the income statement in the period incurred.</li>
+    <li><strong>Prime &amp; Conversion Costs:</strong>
+      <div class="formula">Prime Cost = Direct Materials (DM) + Direct Labor (DL)<br>Conversion Cost = Direct Labor (DL) + Manufacturing Overhead (MOH)</div>
+    </li>
+    <li><strong>Controllable vs. Uncontrollable Costs:</strong> Depends on whether a specific manager has authority to influence or authorize the cost at a given level and time period.</li>
+    <li><strong>Decision-Making Costs (ለውሳኔ የሚያገለግሉ ወጪዎች):</strong>
+      <ul>
+        <li><em>Cost Driver:</em> A causal factor that drives total cost up or down (e.g., machine hours, direct labor hours).</li>
+        <li><em>Differential / Incremental Cost:</em> The difference in cost between two decision alternatives.</li>
+        <li><em>Marginal Cost:</em> The additional cost incurred to produce one more unit.</li>
+        <li><em>Sunk Cost:</em> A past cost already incurred that cannot be recovered; irrelevant to future decisions (except for tax effects).</li>
+        <li><em>Opportunity Cost:</em> The potential benefit foregone by rejecting the next best alternative course of action.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.6 Financial Statements of a Manufacturing Firm (የማኑፋክቸሪንግ ድርጅት ፋይናንሻል መግለጫዎች)</h3>
+  <p>Unlike merchandisers, manufacturers carry three inventory accounts: <strong>Raw Materials</strong>, <strong>Work-in-Process (WIP)</strong>, and <strong>Finished Goods (FG)</strong>.</p>
+  <div class="formula">
+    1. Direct Materials Used = Beg. RM + (Purchases + Freight-In − Purchase Returns/Discounts) − End. RM<br>
+    2. Total Manufacturing Costs = DM Used + Direct Labor + Manufacturing Overhead<br>
+    3. Cost of Goods Manufactured (COGM) = Beg. WIP + Total Manufacturing Costs − End. WIP<br>
+    4. Cost of Goods Sold (COGS) = Beg. FG + COGM − End. FG<br>
+    5. Gross Profit = Net Sales − COGS &nbsp;|&nbsp; Operating Income = Gross Profit − Period (Selling &amp; Admin) Expenses
+  </div>
+  <a href="#top" class="back-top">↑ Back to Top / ወደ ላይ</a>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <h2 id="ch3" class="chapter-heading">Chapter Three: Job, Process and Operation Costing (ምዕራፍ ሦስት፡ ጆብ፣ ፕሮሰስ እና ኦፕሬሽን ኮስቲንግ)</h2>
+
+  <h3>3.1 Costing Systems, Cost Pools &amp; Allocation Bases</h3>
+  <ul>
+    <li><strong>Job Order Costing (ጆብ ኦርደር ኮስቲንግ):</strong> Used for distinct, customized jobs or batches (e.g., construction, printing, custom furniture). Costs are tracked per job on a <em>Job Cost Sheet</em>.</li>
+    <li><strong>Process Costing (ፕሮሰስ ኮስቲንግ):</strong> Used for continuous mass production of homogeneous, identical units (e.g., beverages, chemicals, textiles). Costs are accumulated by department/process.</li>
+    <li><strong>Operation Costing (ኦፕሬሽን ኮስቲንግ):</strong> A hybrid system combining job costing for direct materials (customized) and process costing for conversion costs (standardized operations).</li>
+  </ul>
+
+  <h3>3.2 Job Order Costing, Actual vs. Normal Costing &amp; Overhead Disposition</h3>
+  <p>Key source documents include: <em>Purchase Requisition</em>, <em>Purchase Order</em>, <em>Receiving Report</em>, <em>Production Order</em>, <em>Material Requisition</em>, <em>Job Cost Sheet</em>, and <em>Job Time Ticket</em> (idle time and indirect labor go to MOH Control).</p>
+  <div class="box-note">
+    <strong>Actual vs. Normal Costing:</strong> Under <strong>Actual Costing</strong>, DM, DL, and MOH are all assigned at actual rates. Under <strong>Normal Costing</strong>, DM and DL are actual, while MOH is applied using a Predetermined Overhead Rate (POR):<br>
+    <code>POR = Estimated Total Manufacturing Overhead ÷ Estimated Total Allocation Base</code><br>
+    <code>Applied MOH = POR × Actual Allocation Base Used on Job</code>
+  </div>
+  <h4>Disposition of Under-Applied or Over-Applied MOH</h4>
+  <div class="table-wrap">
+    <table class="je-table">
+      <tr><th>Transaction / Disposition Method</th><th>Debit</th><th>Credit</th></tr>
+      <tr><td><strong>Direct write-off (Under-applied MOH):</strong> Cost of Goods Sold</td><td>XXX</td><td></td></tr>
+      <tr><td class="indent">MOH Control (or MOH Applied reconciliation)</td><td></td><td>XXX</td></tr>
+      <tr><td><strong>Direct write-off (Over-applied MOH):</strong> MOH Applied / Control</td><td>XXX</td><td></td></tr>
+      <tr><td class="indent">Cost of Goods Sold</td><td></td><td>XXX</td></tr>
+      <tr><td><strong>Proration Method (Over-applied MOH):</strong> MOH Applied</td><td>XXX</td><td></td></tr>
+      <tr><td class="indent">WIP, Finished Goods, COGS (allocated proportionally)</td><td></td><td>XXX</td></tr>
+    </table>
+  </div>
+
+  <h3>3.3 Process Costing: 5-Step Method, Weighted-Average, FIFO, Standard &amp; Transferred-In</h3>
+  <p>All process costing methods follow the <strong>5-Step Production Cost Report</strong>: (1) Summarize physical flow of units, (2) Compute Equivalent Units of Production (EUP), (3) Summarize total costs to account for, (4) Compute cost per EUP, and (5) Assign total costs to completed/transferred units and ending WIP.</p>
+  <ul>
+    <li><strong>Weighted-Average Method:</strong> Blends beginning WIP costs and current-period costs; divides total costs by total EUP of work done to date (ignores % complete of Beg. WIP).</li>
+    <li><strong>FIFO Method:</strong> Keeps beginning WIP separate from current work. Cost per EUP uses <strong>only current-period costs</strong> divided by <strong>current-period EUP</strong> (work needed to finish Beg. WIP + units started &amp; completed + work on End. WIP).</li>
+    <li><strong>Standard Costing:</strong> Assigns costs using predetermined standard cost per EUP and isolates DM, DL, and MOH variances.</li>
+    <li><strong>Transferred-In Costs (Prior Department Costs):</strong> Costs transferred from a preceding department to a subsequent department; treated as a separate cost category that is <strong>100% complete</strong> upon arrival in the next department.</li>
+  </ul>
+  <a href="#top" class="back-top">↑ Back to Top / ወደ ላይ</a>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <h2 id="ch4" class="chapter-heading">Chapter Four: Spoilage, Reworked Units and Scrap (ምዕራፍ አራት፡ ብልሽት፣ እንደገና የሚሠሩ እና ቅሪት)</h2>
+
+  <h3>4.1–4.2 Spoilage in Process Costing (Normal vs. Abnormal)</h3>
+  <p><strong>Spoilage (ብልሽት):</strong> Units that do not meet quality specifications and are discarded or sold at reduced value.</p>
+  <ul>
+    <li><strong>Normal Spoilage (መደበኛ ብልሽት):</strong> Inherent under efficient operating conditions; treated as an <strong>inventoriable product cost</strong> absorbed by good units completed and transferred out.</li>
+    <li><strong>Abnormal Spoilage (ያልተለመደ ብልሽት):</strong> Avoidable and controllable under efficient operations; written off immediately as a period loss (<em>Loss from Abnormal Spoilage</em>).</li>
+    <li><strong>Approach A (Counting Spoiled Units in EUP):</strong> Counts normal and abnormal spoiled units separately in the EUP schedule up to the inspection point, ensuring spoilage costs are accurately assigned only to inspected good units rather than distorting ending WIP.</li>
+  </ul>
+
+  <h3>4.3 Job Costing &amp; Spoilage</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Spoilage Type</th><th>Accounting Treatment (Net of Disposal Value)</th></tr>
+      <tr><td><strong>Normal Spoilage — Specific Job</strong></td><td>Charged directly to that specific job's WIP (only disposal value reduces the job's cost).</td></tr>
+      <tr><td><strong>Normal Spoilage — Common to All Jobs</strong></td><td>Charged to <strong>MOH Control</strong> (spread across all jobs via the overhead rate).</td></tr>
+      <tr><td><strong>Abnormal Spoilage</strong></td><td>Charged to <strong>Loss from Abnormal Spoilage</strong> (period expense on Income Statement).</td></tr>
+    </table>
+  </div>
+
+  <h3>4.4 Reworked Units &amp; 4.5 Scrap</h3>
+  <p><strong>Rework (እንደገና የሚሠሩ ምርቶች):</strong> Unacceptable units repaired and sold as good finished goods. Rework costs follow the exact same three-way split as spoilage: (1) charged to specific job WIP, (2) charged to MOH Control (common normal), or (3) charged to <em>Loss from Abnormal Rework</em>.</p>
+  <p><strong>Scrap (ቅሪት):</strong> Residual material left over from production with minor sales value (no normal/abnormal split). Accounted for either:</p>
+  <ul>
+    <li><strong>At Time of Sale:</strong> Recorded as other revenue (if immaterial), or as a reduction of specific job WIP or MOH Control.</li>
+    <li><strong>At Time of Production (when value is material):</strong> Recorded in <em>Materials Control</em> at Net Realizable Value (NRV), reducing specific job WIP or MOH Control.</li>
+  </ul>
+  <a href="#top" class="back-top">↑ Back to Top / ወደ ላይ</a>
+
+  <!-- ==================== CHAPTER 5 ==================== -->
+  <h2 id="ch5" class="chapter-heading">Chapter Five: Income Effect of Alternative Product Costing Methods (ምዕራፍ አምስት፡ የወጪ ዘዴዎች የገቢ ተጽዕኖ)</h2>
+
+  <h3>5.1–5.3 Absorption (Full) vs. Variable (Marginal) Costing</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Feature</th><th>Absorption (Full) Costing</th><th>Variable (Marginal) Costing</th></tr>
+      <tr><td><strong>Inventoriable (Product) Costs</strong></td><td>DM + DL + Variable MOH + <strong>Fixed MOH</strong></td><td>DM + DL + Variable MOH <strong>only</strong></td></tr>
+      <tr><td><strong>Fixed MOH Treatment</strong></td><td>Deferred in inventory until units are sold</td><td>Expensed immediately as a period cost</td></tr>
+      <tr><td><strong>Income Statement Format</strong></td><td>Gross-Margin format (required for external/GAAP)</td><td>Contribution-Margin format (internal decision-making)</td></tr>
+      <tr><td><strong>Primary Use</strong></td><td>External financial reporting &amp; tax</td><td>CVP analysis, pricing, short-term internal decisions</td></tr>
+    </table>
+  </div>
+  <div class="box-exam">
+    <strong>Inventory–Income Reconciliation Rule:</strong>
+    <ul>
+      <li>If <strong>Production = Sales</strong> (no inventory change): Net Income (Absorption) <strong>=</strong> Net Income (Variable).</li>
+      <li>If <strong>Production &gt; Sales</strong> (inventory rises): Net Income (Absorption) <strong>&gt;</strong> Net Income (Variable) — because some fixed MOH is deferred in ending inventory.</li>
+      <li>If <strong>Production &lt; Sales</strong> (inventory falls): Net Income (Absorption) <strong>&lt;</strong> Net Income (Variable) — because fixed MOH from beginning inventory is released to COGS.</li>
+    </ul>
+    <div class="formula">Difference in Operating Income = (Ending Inventory Units − Beginning Inventory Units) × Fixed MOH per Unit</div>
+  </div>
+  <a href="#top" class="back-top">↑ Back to Top / ወደ ላይ</a>
+
+  <!-- ==================== CHAPTER 6 ==================== -->
+  <h2 id="ch6" class="chapter-heading">Chapter Six: Cost Allocation (ምዕራፍ ስድስት፡ የወጪ ክፍፍል)</h2>
+
+  <h3>6.1–6.5 Predetermined Overhead Rates, Bases &amp; Selection Criteria</h3>
+  <p>Predetermined overhead rates allow timely costing of jobs and products throughout the year before actual year-end overhead bills arrive, and smooth out seasonal fluctuations in overhead and production volume.</p>
+  <h4>Five Common Overhead Allocation Bases</h4>
+  <ol>
+    <li><strong>Units of Production:</strong> Simple, best when producing a single homogeneous product.</li>
+    <li><strong>Direct Material Cost:</strong> Useful when overhead is closely tied to raw material handling and storage.</li>
+    <li><strong>Machine Hours:</strong> Preferred in capital-intensive, automated departments where machines drive costs.</li>
+    <li><strong>Direct Labor Hours:</strong> Preferred in labor-intensive operations where employee time drives overhead.</li>
+    <li><strong>Direct Labor Cost:</strong> Easy to obtain from payroll records; best when wage rates are relatively uniform.</li>
+  </ol>
+  <div class="box-note">
+    <strong>Selection Criteria for Allocation Bases:</strong> Cause-and-effect correlation with overhead incurred, ease of computation and measurement, consistency across departments, and use of <em>departmental overhead rates</em> instead of a single plant-wide rate when departments use different mixes of labor and machines.
+  </div>
+  <a href="#top" class="back-top">↑ Back to Top / ወደ ላይ</a>
+
+  <!-- ==================== CHAPTER 7 ==================== -->
+  <h2 id="ch7" class="chapter-heading">Chapter Seven: Cost Allocation — Joint Products and By-Products (ምዕራፍ ሰባት፡ የጋራ ምርቶች እና ተረፈ-ምርቶች ክፍፍል)</h2>
+
+  <h3>7.1–7.2 Joint Cost Allocation Approaches</h3>
+  <p><strong>Joint Costs</strong> are manufacturing costs incurred up to the <strong>split-off point</strong> (where separate products become individually identifiable). Costs incurred after split-off are <strong>separable costs</strong>. Joint costs are <em>sunk costs</em> and are <strong>irrelevant</strong> to sell-at-split-off vs. process-further decisions.</p>
+  <ol>
+    <li><strong>Sales Value at Split-Off Method:</strong> Allocates joint costs in proportion to each product's total market value at the split-off point (requires market prices at split-off).</li>
+    <li><strong>Estimated Net Realizable Value (NRV) Method:</strong> Allocates joint costs in proportion to each product's estimated NRV of total production:
+      <div class="formula">NRV = Final Sales Value of Total Production − Separable Costs</div>
+    </li>
+    <li><strong>Constant Gross-Margin Percentage NRV Method:</strong> Allocates joint costs so that <strong>every joint product achieves the exact same overall gross-margin percentage</strong>.</li>
+    <li><strong>Physical Measures Method:</strong> Allocates joint costs in proportion to physical quantities (weight, volume, gallons, kilograms, or units) at split-off.</li>
+  </ol>
+
+  <h3>7.3 Accounting for By-Products, Scrap &amp; Waste</h3>
+  <p>By-products have relatively low sales value compared to main/joint products. They are distinguished from main products and scrap by relative sales value, organizational objective, and management policy.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Method</th><th>When Recognized</th><th>Accounting Effect</th></tr>
+      <tr><td><strong>Method A — Production Method</strong></td><td>At the time production is completed</td><td>Recognizes by-product inventory at NRV; <strong>reduces joint/main product manufacturing cost</strong> immediately.</td></tr>
+      <tr><td><strong>Method B — Sales Method</strong></td><td>At the time of actual sale</td><td>No inventory entry at completion; reports revenue (or COGS reduction) only when sold.</td></tr>
+    </table>
+  </div>
+  <p><strong>Waste:</strong> Material with zero economic/sales value requires no journal entry (disposal cost, if any, is treated as MOH or period expense).</p>
+  <a href="#top" class="back-top">↑ Back to Top / ወደ ላይ</a>
+
+</div>
+
+<footer>
+  Cost and Management Accounting I • Bela Exit Exam
+</footer>
+</body>
+</html>
